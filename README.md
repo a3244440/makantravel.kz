@@ -1,7 +1,7 @@
 # MAKAN TRAVEL — сайт makantravel.kz
 
 Сайт туристического агентства MAKAN TRAVEL (ранее Smart Travel).
-Статический сайт на **Astro 7**, анимации на **GSAP** (ScrollTrigger, SplitText, DrawSVG) и **Lenis**.
+Статический сайт на **Astro 7**, собран по скиллу **Taste Skill 2.5.1** (design-taste-frontend): его дизайн-система лежит в `public/assets/` (system.css, system.js, motion, moments). План страницы и раздача — в [`docs/plan.md`](docs/plan.md).
 
 ## Быстрый старт
 
@@ -16,71 +16,45 @@ npm run preview   # посмотреть сборку локально
 
 ## Что заменить перед запуском
 
-Все контакты в одном файле: **`src/data/site.ts`**. Строки с пометкой `TODO`:
-
-| Поле        | Сейчас                          | Что нужно                                       |
-| ----------- | ------------------------------- | ----------------------------------------------- |
-| `phone`     | `+7 (700) 000-00-00`            | реальный номер                                  |
-| `whatsapp`  | `77000000000`                   | номер WhatsApp без `+` и пробелов               |
-| `instagram` | `instagram.com/makantravel.kz`  | реальный аккаунт (пустая строка скрывает иконку) |
-| `telegram`  | пусто                           | ссылка, если есть                               |
-| `address`   | пусто                           | адрес офиса (пустая строка скрывает блок)       |
-
-Тексты, пакеты Умры, «Выбор MAKAN», FAQ — в **`src/data/content.ts`**.
-Цены нигде не указаны: на всех кнопках «Узнать цену» / «Рассчитать стоимость» открывается WhatsApp с готовым текстом.
+- **`src/data/site.ts`** — контакты (TODO) и `form.endpoint` — адрес сервиса форм (Formspree, Getform, свой бэкенд). Пока адреса нет, форма открывает письмо на заглушку `zayavka@makantravel.example`.
+- **`src/data/content.ts`** — все тексты главной. Список утверждений, которые нужно подтвердить у Алины, — в `docs/plan.md`.
+- **`src/assets/photos/`** — фото. Сейчас все 16 — свободные фото с Wikimedia Commons (авторы на `/credits`). Свои фото кладите с теми же именами и обновите `credits` в `src/data/photos.ts`.
 
 ## Структура
 
 ```
-src/
-  assets/brand/      логотип (вариант 03), векторизован в SVG; цвет через currentColor
-  assets/photos/     фотографии (Wikimedia Commons, см. /credits)
-  components/        секции сайта (Hero, Directions, UmrahTeaser, Selection, Process, AppShowcase, Faq, Contact…)
-  data/              контакты, тексты, фото и их авторы
-  layouts/Base.astro общий шаблон: SEO, Open Graph, JSON-LD (TravelAgency, FAQPage)
-  pages/             / · /umrah · /credits · 404
-  scripts/motion.ts  все анимации (управляются data-атрибутами, описание в начале файла)
-  styles/global.css  дизайн-система: цвета, шрифты, кнопки
-public/              favicon, иконки, robots.txt, .htaccess
+public/assets/     кит Taste Skill (не редактировать: гейт сверяет файлы с оригиналом)
+public/fonts/      EB Garamond и Jost, вариативные woff2 с кириллицей (SIL OFL)
+src/assets/brand/  логотип (вариант 03), SVG, цвет через currentColor
+src/assets/photos/ фото (Astro делает WebP и srcset)
+src/components/    Nav (nav-centre), Footer (close-type + footer-dark), Logo, Photo
+src/data/          site.ts (контакты, форма, главное действие), content.ts (тексты), photos.ts (фото, alt, авторы)
+src/layouts/       Base.astro: SEO, Open Graph, JSON-LD, подключение кита и моментов
+src/pages/         / · /credits · /privacy · 404
+src/styles/page.css шрифты и размеры логотипа (единственный CSS вне кита)
+tools/install-skills.sh  установка дизайн-скиллов Claude Code
 ```
 
 ## Дизайн-система
 
-Палитра из брендбука Алины:
+Цвета клиента через `start.mjs brand`: ivory `#F2EEE5` (фон), charcoal `#292A27` (текст и тёмный футер),
+forest `#263B32` (главная кнопка), золото `#B49A70` — в логотипе. Шрифты: **EB Garamond** (заголовки) + **Jost** (текст).
 
-| Токен        | Цвет      | Где                       |
-| ------------ | --------- | ------------------------- |
-| Ivory        | `#F2EEE5` | основной фон              |
-| Forest       | `#263B32` | фирменный зелёный, логотип |
-| Sand         | `#B49A70` | акцент (декор)            |
-| Sand-ink     | `#75603F` | акцентный текст на светлом (контраст ≥ 4.5:1) |
-| Gold         | `#E2BC6A` | золото логотипа на тёмном |
-| Charcoal     | `#292A27` | текст                     |
+Движение по правилам скилла: герой появляется один раз при загрузке; два «момента» — фото-главы Умры по скроллу
+и подсветка слов в утверждении; ховеры (кнопки, подчёркивания, зум фото в плитках). Никаких появлений блоков
+при скролле, параллакса и каруселей. При «Уменьшить движение» всё стоит на месте и видно сразу.
 
-Шрифты (локально, без Google Fonts): **Cormorant Garamond** (заголовки) + **Manrope** (текст), оба с кириллицей.
+## Проверки Taste Skill
 
-## Анимации
-
-- заставка при первом заходе: эмблема «прорисовывается» золотом, затем занавес;
-- заголовки появляются по буквам/строкам (SplitText с масками);
-- фото раскрываются маской-аркой (мотив михраба), кругом или рамкой, внутри — параллакс;
-- «Все направления» — горизонтальная прокрутка с закреплением (на телефоне — свайп-карусель);
-- «Выбор MAKAN» — стопка карточек;
-- бегущая строка ускоряется от скорости скролла;
-- магнитные кнопки и курсор с подписью (только мышь);
-- плавные переходы между страницами (View Transitions).
-
-Если в системе включено «Уменьшить движение», все анимации отключаются, контент виден сразу.
-
-## Мобильная версия
-
-Проверено на 390px (iPhone 13) и 1440px. На телефоне: полноэкранное меню, свайп-карусели,
-нижняя панель «Позвонить / WhatsApp», поля формы 16px (iOS не зумит), тап-зоны от 44px.
-
-## Форма заявки
-
-Без сервера: данные формы собираются в сообщение и открываются в WhatsApp на номер из `site.ts`.
-Позже можно подключить отправку в CRM/Telegram-бота.
+```bash
+npm run build
+S=~/.claude/skills/design-taste-frontend
+node $S/scripts/copy-lint.mjs dist/index.html --kind service
+node $S/assets/layout/check.mjs --url dist/index.html --root dist --profile .taste-skill/chrome-check --sizes 1440x900,1024x768,820x1180,768x1024,390x844
+node $S/scripts/perf.mjs dist/index.html --root dist --profile .taste-skill/chrome-perf
+node $S/scripts/gate.mjs --start dist/index.html --root dist --kind service --new   # новый цикл гейта после больших правок
+node $S/scripts/gate.mjs dist/index.html
+```
 
 ## Домены и деплой
 
