@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+---
+
+<Base title="Страница не найдена">
+  <section class="nf container">
+    <Logo variant="emblem" class="nf__logo" />
+    <p class="eyebrow">Ошибка 404</p>
+    <h1 class="h1">Это место <em class="accent">пока не на карте</em></h1>
+    <p class="lead">Возможно, страница переехала после ребрендинга Smart Travel → MAKAN TRAVEL.</p>
+    <a href="/" class="btn">На главную</a>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    padding-top: var(--header-h);
+  }
+  .nf .h1 {
+    color: var(--forest);
+    max-width: 14ch;
+  }
+  .nf__logo {
+    color: var(--sand);
+    height: 5rem;
+  }
+</style>

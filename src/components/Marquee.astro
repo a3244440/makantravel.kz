@@ -1,0 +1,75 @@
+---
+import { marquee } from '../data/content';
+interface Props {
+  items?: string[];
+  dark?: boolean;
+}
+const { items = marquee, dark = false } = Astro.props;
+---
+
+<div class:list={['marquee', { 'marquee--dark': dark }]} data-marquee aria-label={items.join(', ')} role="marquee">
+  <div class="marquee__track" aria-hidden="true">
+    {
+      [0, 1].map(() => (
+        <div class="marquee__group">
+          {items.map((t) => (
+            <span class="marquee__item">
+              {t}
+              <svg class="marquee__star" viewBox="0 0 24 24">
+                <path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z" />
+              </svg>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    padding-block: clamp(1.25rem, 3vw, 2.25rem);
+    border-block: 1px solid var(--line);
+    color: var(--forest);
+    user-select: none;
+  }
+  .marquee--dark {
+    color: var(--ivory);
+    border-color: var(--line-light);
+    background: var(--forest);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+  :global(.motion) .marquee__track {
+    animation: none; /* скорость управляется скроллом через GSAP */
+  }
+  .marquee__group {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding-right: clamp(1.5rem, 3vw, 3rem);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .marquee__star {
+    width: 0.38em;
+    height: 0.38em;
+    fill: var(--sand);
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

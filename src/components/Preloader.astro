@@ -1,0 +1,70 @@
+---
+/** Заставка при первом заходе за сессию: эмблема «прорисовывается» золотом, затем занавес уходит вверх. */
+import emblemRaw from '../assets/brand/emblem.svg?raw';
+import wordRaw from '../assets/brand/word.svg?raw';
+
+const strip = (s: string) => s.replace(/<svg[^>]*>/, '').replace('</svg>', '');
+const vb = (s: string) => s.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 100 100';
+---
+
+<div class="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <svg class="preloader__emblem" viewBox={vb(emblemRaw)} set:html={strip(emblemRaw)} />
+    <svg class="preloader__word" viewBox={vb(wordRaw)} set:html={strip(wordRaw)} />
+  </div>
+  <div class="preloader__progress"><span></span></div>
+</div>
+
+<style>
+  .preloader {
+    display: none;
+  }
+  :global(.intro.motion) .preloader {
+    display: grid;
+  }
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    place-items: center;
+    background: var(--forest-deep);
+    color: var(--gold);
+  }
+  .preloader__inner {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+  }
+  .preloader__emblem {
+    width: clamp(110px, 16vw, 170px);
+    height: auto;
+    overflow: visible;
+  }
+  .preloader__emblem :global(path) {
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 6;
+  }
+  .preloader__word {
+    width: clamp(150px, 20vw, 230px);
+    height: auto;
+    opacity: 0;
+  }
+  .preloader__progress {
+    position: absolute;
+    left: 50%;
+    bottom: 12vh;
+    width: 120px;
+    height: 1px;
+    translate: -50% 0;
+    background: rgb(226 188 106 / 0.2);
+    overflow: hidden;
+  }
+  .preloader__progress span {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+</style>

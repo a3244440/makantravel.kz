@@ -1,0 +1,29 @@
+# Для Apache-хостинга (ps.kz, hoster.kz и т.п.). На Nginx/Vercel/Netlify — см. README.
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Старый домен smart-travel.kz → новый makantravel.kz (301, сохраняем путь)
+  RewriteCond %{HTTP_HOST} ^(www\.)?smart-travel\.kz$ [NC]
+  RewriteRule ^(.*)$ https://makantravel.kz/$1 [R=301,L]
+
+  # www → без www, http → https
+  RewriteCond %{HTTP_HOST} ^www\.makantravel\.kz$ [NC]
+  RewriteRule ^(.*)$ https://makantravel.kz/$1 [R=301,L]
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(avif|webp|jpg|jpeg|png|svg|woff2|js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>

@@ -1,0 +1,200 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { selection } from '../data/content';
+import { photos, alts } from '../data/photos';
+import { waHref } from '../data/site';
+---
+
+<section class="sel section" id="selection">
+  <div class="container">
+    <header class="sel__head">
+      <div>
+        <p class="eyebrow" data-reveal>Выбор MAKAN</p>
+        <h2 class="h2" data-split="lines">Эксклюзивные <em class="accent">предложения</em></h2>
+      </div>
+      <p class="lead" data-reveal>
+        Маршруты, которые наша команда собрала и проверила сама. Каждый можно адаптировать под ваши даты и состав
+        путешественников.
+      </p>
+    </header>
+
+    <div class="sel__stack">
+      {
+        selection.map((s, i) => (
+          <article class="offer" data-stack-card style={`--i:${i}`}>
+            <div class="offer__inner">
+              <div class="offer__media media grain">
+                <Picture
+                  src={photos[s.photo]}
+                  alt={alts[s.photo]}
+                  widths={[480, 720, 960, 1280, 1600]}
+                  sizes="(max-width: 860px) 92vw, 60vw"
+                  formats={['avif', 'webp']}
+                />
+                <span class="offer__tag">{s.tag}</span>
+              </div>
+              <div class="offer__body">
+                <span class="offer__num">
+                  {String(i + 1).padStart(2, '0')} / {String(selection.length).padStart(2, '0')}
+                </span>
+                <div>
+                  <p class="offer__place">{s.place}</p>
+                  <h3 class="offer__title">{s.title}</h3>
+                  <p class="offer__note">{s.note}</p>
+                </div>
+                <div class="offer__foot">
+                  <span class="offer__price">Индивидуальный расчёт</span>
+                  <a
+                    href={waHref(`Здравствуйте! Интересует предложение «${s.title}» (${s.place}).`)}
+                    class="btn btn--small"
+                    target="_blank"
+                    rel="noopener"
+                    data-magnetic
+                  >
+                    Узнать цену <Icon name="arrow" class="btn__icon" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .sel__head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 2rem;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .sel__head .h2 {
+    color: var(--forest);
+    margin-top: 1.25rem;
+  }
+  .sel__head .lead {
+    justify-self: end;
+  }
+  .sel__stack {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  .offer {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem + var(--i) * 14px);
+    height: min(76vh, 640px);
+    transform-origin: 50% 0%;
+  }
+  .offer__inner {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow:
+      0 -1px 0 var(--line),
+      0 40px 80px -50px rgb(24 38 31 / 0.55);
+    will-change: transform;
+  }
+  .offer__media {
+    border-radius: 0;
+    height: 100%;
+  }
+  .offer__tag {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgb(250 248 243 / 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--forest);
+  }
+  .offer__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.75rem, 3.5vw, 3.5rem);
+  }
+  .offer__num {
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    color: var(--sand-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .offer__place {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .offer__title {
+    font-size: clamp(2.2rem, 3.8vw, 3.8rem);
+    font-weight: 400;
+    color: var(--forest);
+  }
+  .offer__note {
+    margin-top: 1.25rem;
+    color: var(--muted);
+    max-width: 24rem;
+  }
+  .offer__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .offer__price {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--sand-ink);
+  }
+
+  @media (max-width: 860px) {
+    .sel__head {
+      grid-template-columns: 1fr;
+    }
+    .sel__head .lead {
+      justify-self: start;
+    }
+    .offer {
+      height: auto;
+      top: calc(var(--header-h) + 0.5rem + var(--i) * 10px);
+    }
+    .offer__inner {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+    }
+    .offer__media {
+      aspect-ratio: 16 / 10;
+      height: auto;
+    }
+    .offer__body {
+      gap: 1.25rem;
+    }
+  }
+  @media (max-width: 860px) and (max-height: 760px) {
+    /* Низкие экраны: без «стопки», обычный список */
+    .offer {
+      position: relative;
+      top: auto;
+    }
+  }
+</style>

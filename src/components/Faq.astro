@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+import { faq } from '../data/content';
+interface Props {
+  items?: { q: string; a: string }[];
+  title?: string;
+}
+const { items = faq, title = 'Частые вопросы' } = Astro.props;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+
+<section class="faq section" id="faq">
+  <div class="container faq__grid">
+    <header>
+      <p class="eyebrow" data-reveal>FAQ</p>
+      <h2 class="h2 faq__title" data-split="lines">{title}</h2>
+    </header>
+    <div class="faq__list">
+      {
+        items.map((it) => (
+          <details class="qa" data-reveal name="faq">
+            <summary>
+              <span>{it.q}</span>
+              <span class="qa__icon"><Icon name="plus" size={18} /></span>
+            </summary>
+            <div class="qa__a">
+              <p>{it.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>
+
+<style>
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  .faq__title {
+    margin-top: 1.25rem;
+    color: var(--forest);
+  }
+  .qa {
+    border-bottom: 1px solid var(--line);
+    interpolate-size: allow-keywords;
+  }
+  .qa:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .qa summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.6rem 0;
+    min-height: 44px;
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2vw, 1.75rem);
+    line-height: 1.2;
+    color: var(--forest);
+    transition: color 0.3s;
+  }
+  .qa summary::-webkit-details-marker {
+    display: none;
+  }
+  .qa summary:hover {
+    color: var(--sand-ink);
+  }
+  .qa__icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    transition: transform 0.5s var(--ease-out), background-color 0.3s, color 0.3s;
+  }
+  .qa[open] .qa__icon {
+    transform: rotate(135deg);
+    background: var(--forest);
+    color: var(--ivory);
+  }
+  .qa::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.6s var(--ease-out),
+      content-visibility 0.6s allow-discrete;
+  }
+  .qa[open]::details-content {
+    block-size: auto;
+  }
+  .qa__a p {
+    padding-bottom: 1.75rem;
+    max-width: 40rem;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

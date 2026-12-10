@@ -1,0 +1,612 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { photos } from '../data/photos';
+import { appScreens } from '../data/content';
+import { waHref } from '../data/site';
+
+const thumb = (src: ImageMetadata, w = 360) => ({ src, width: w, format: 'webp' as const, alt: '' });
+---
+
+<section class="app section section--deep" id="app">
+  <div class="container app__head">
+    <div>
+      <p class="eyebrow" data-reveal>MAKAN TRAVEL App</p>
+      <h2 class="h2" data-split="lines">Всё путешествие — <em class="accent">в&nbsp;вашем телефоне</em></h2>
+    </div>
+    <div class="app__aside">
+      <p class="lead" data-reveal>
+        Мы готовим приложение: брони, документы, маршрут, гид по обрядам Умры и связь с куратором — в одном месте.
+      </p>
+      <a
+        href={waHref('Здравствуйте! Хочу первым узнать о запуске приложения MAKAN TRAVEL.')}
+        class="btn btn--gold"
+        target="_blank"
+        rel="noopener"
+        data-reveal
+        data-magnetic
+      >
+        Узнать о запуске первым <Icon name="arrow" class="btn__icon" />
+      </a>
+    </div>
+  </div>
+
+  <div class="app__phones" data-phones>
+    <!-- 1. Главная -->
+    <figure class="phone" data-phone>
+      <div class="phone__frame">
+        <div class="phone__screen scr scr--dark">
+          <div class="scr__status"><span>9:41</span><span class="scr__island"></span><span>●●●</span></div>
+          <div class="scr1__hero">
+            <Image {...thumb(photos.maldivesAerial, 420)} class="scr__img" />
+            <p class="scr1__title">Откройте особенные места</p>
+          </div>
+          <div class="scr__search"><Icon name="search" size={12} /> Куда хотите поехать?</div>
+          <p class="scr__label">Luxury Collection</p>
+          <div class="scr1__row">
+            <div class="scr1__card"><Image {...thumb(photos.alps, 160)} class="scr__img" /><span>Церматт</span></div>
+            <div class="scr1__card"><Image {...thumb(photos.dubai, 160)} class="scr__img" /><span>Дубай</span></div>
+            <div class="scr1__card"><Image {...thumb(photos.cappadocia, 160)} class="scr__img" /><span>Каппадокия</span></div>
+          </div>
+          <div class="scr1__promo">
+            <span>Umrah 2027</span>
+            <b>Набор открыт</b>
+          </div>
+          <nav class="scr__tabbar">
+            <Icon name="home" size={14} class="is-active" /><Icon name="search" size={14} /><Icon name="heart" size={14} /><Icon name="user" size={14} />
+          </nav>
+        </div>
+      </div>
+      <figcaption><strong>{appScreens[0].title}</strong>{appScreens[0].text}</figcaption>
+    </figure>
+
+    <!-- 2. Бронирование -->
+    <figure class="phone" data-phone>
+      <div class="phone__frame">
+        <div class="phone__screen scr scr--dark">
+          <div class="scr__status"><span>9:41</span><span class="scr__island"></span><span>●●●</span></div>
+          <div class="scr2__hero"><Image {...thumb(photos.maldivesVillas, 420)} class="scr__img" /></div>
+          <div class="scr2__body">
+            <p class="scr2__title">Вилла над лагуной</p>
+            <p class="scr2__sub">Мальдивы · 5★ · гидросамолёт включён</p>
+            <p class="scr__label">Удобства</p>
+            <div class="scr2__amen">
+              <span><Icon name="sparkle" size={14} />Спа</span>
+              <span><Icon name="heart" size={14} />Халяль</span>
+              <span><Icon name="plane" size={14} />Трансфер</span>
+            </div>
+            <div class="scr2__price">
+              <div><small>7 ночей</small><b>по запросу</b></div>
+              <span class="scr2__btn">Бронь</span>
+            </div>
+          </div>
+          <nav class="scr__tabbar">
+            <Icon name="home" size={14} /><Icon name="search" size={14} class="is-active" /><Icon name="heart" size={14} /><Icon name="user" size={14} />
+          </nav>
+        </div>
+      </div>
+      <figcaption><strong>{appScreens[1].title}</strong>{appScreens[1].text}</figcaption>
+    </figure>
+
+    <!-- 3. Umrah -->
+    <figure class="phone" data-phone>
+      <div class="phone__frame">
+        <div class="phone__screen scr scr--light">
+          <div class="scr3__head">
+            <div class="scr__status"><span>9:41</span><span class="scr__island"></span><span>●●●</span></div>
+            <Logo variant="emblem" class="scr3__logo" />
+            <p class="scr3__hello">Ассаляму алейкум!</p>
+            <p class="scr3__title">Ваша Умра — проще</p>
+          </div>
+          <div class="scr3__permit">
+            <div><b>Разрешение на Умру</b><small>Статус: одобрено</small></div>
+            <span class="scr3__ok"><Icon name="check" size={14} /></span>
+          </div>
+          <div class="scr3__grid">
+            {
+              [
+                ['moon', 'Намаз'],
+                ['home', 'Отель'],
+                ['plane', 'Трансфер'],
+                ['bookmark', 'Брони'],
+                ['compass', 'Кибла'],
+                ['pin', 'Гид'],
+              ].map(([ic, t]) => (
+                <span class="scr3__tile">
+                  <Icon name={ic as any} size={15} />
+                  {t}
+                </span>
+              ))
+            }
+          </div>
+          <nav class="scr__tabbar scr__tabbar--light">
+            <Icon name="home" size={14} class="is-active" /><Icon name="bookmark" size={14} /><Icon name="compass" size={14} /><Icon name="user" size={14} />
+          </nav>
+        </div>
+      </div>
+      <figcaption><strong>{appScreens[2].title}</strong>{appScreens[2].text}</figcaption>
+    </figure>
+
+    <!-- 4. Мои поездки -->
+    <figure class="phone" data-phone>
+      <div class="phone__frame">
+        <div class="phone__screen scr scr--light">
+          <div class="scr__status scr__status--dark"><span>9:41</span><span class="scr__island"></span><span>●●●</span></div>
+          <p class="scr4__h">Мои поездки</p>
+          <div class="scr4__trip">
+            <Image {...thumb(photos.istanbul, 420)} class="scr__img" />
+            <div class="scr4__trip-txt"><small>Через 12 дней</small><b>Стамбул и Каппадокия</b></div>
+          </div>
+          <p class="scr__label scr__label--dark">План на сегодня</p>
+          <ul class="scr4__plan">
+            <li><span class="t">09:00</span>Трансфер из аэропорта</li>
+            <li><span class="t">13:00</span>Заселение, обед</li>
+            <li><span class="t">18:30</span>Закат над Босфором</li>
+          </ul>
+          <span class="scr4__support"><Icon name="whatsapp" size={14} /> Куратор на связи 24/7</span>
+        </div>
+      </div>
+      <figcaption><strong>{appScreens[3].title}</strong>{appScreens[3].text}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .app {
+    overflow: clip;
+  }
+  .app__head {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem 4rem;
+    align-items: end;
+    margin-bottom: clamp(3.5rem, 7vw, 6rem);
+  }
+  .app__head .h2 {
+    margin-top: 1.25rem;
+  }
+  .app__aside {
+    display: grid;
+    gap: 1.75rem;
+    justify-items: start;
+  }
+
+  .app__phones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+    max-width: var(--maxw);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    perspective: 1400px;
+  }
+  .phone {
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+  }
+  .phone:nth-child(even) {
+    margin-top: clamp(2rem, 6vw, 6rem);
+  }
+  .phone figcaption {
+    display: grid;
+    gap: 0.25rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: rgb(242 238 229 / 0.65);
+  }
+  .phone figcaption strong {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--ivory);
+  }
+  .phone__frame {
+    width: 100%;
+    max-width: 290px;
+    aspect-ratio: 9 / 19.5;
+    padding: 9px;
+    border-radius: 46px;
+    background: linear-gradient(145deg, #3c3d39, #151613 60%, #2c2d2a);
+    box-shadow:
+      inset 0 0 0 1.5px rgb(255 255 255 / 0.08),
+      0 50px 90px -40px rgb(0 0 0 / 0.8);
+  }
+  .phone__screen {
+    position: relative;
+    height: 100%;
+    border-radius: 38px;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  /* ---- общие элементы экранов (единицы cqi — масштаб от ширины экрана) ---- */
+  .scr {
+    --u: 1cqi;
+    font-size: calc(var(--u) * 4.2);
+    line-height: 1.35;
+    display: flex;
+    flex-direction: column;
+  }
+  .scr--dark {
+    background: var(--forest-deep);
+    color: var(--ivory);
+  }
+  .scr--light {
+    background: var(--paper);
+    color: var(--charcoal);
+  }
+  .scr :global(.scr__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scr__status {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(var(--u) * 4) calc(var(--u) * 8) 0;
+    font-size: calc(var(--u) * 4.2);
+    font-weight: 700;
+    color: #fff;
+  }
+  .scr__status--dark {
+    position: relative;
+    color: var(--charcoal);
+  }
+  .scr__island {
+    width: calc(var(--u) * 28);
+    height: calc(var(--u) * 8);
+    border-radius: 99px;
+    background: #000;
+  }
+  .scr__search {
+    margin: calc(var(--u) * 4) calc(var(--u) * 5) 0;
+    padding: calc(var(--u) * 3) calc(var(--u) * 4);
+    border-radius: 99px;
+    background: rgb(242 238 229 / 0.1);
+    display: flex;
+    gap: calc(var(--u) * 2);
+    align-items: center;
+    color: rgb(242 238 229 / 0.6);
+    font-size: calc(var(--u) * 3.6);
+  }
+  .scr__label {
+    margin: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 2.5);
+    font-size: calc(var(--u) * 3.6);
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .scr__label--dark {
+    color: var(--forest);
+  }
+  .scr__tabbar {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-around;
+    padding: calc(var(--u) * 4) calc(var(--u) * 6) calc(var(--u) * 6);
+    background: rgb(0 0 0 / 0.25);
+    color: rgb(242 238 229 / 0.5);
+  }
+  .scr__tabbar--light {
+    background: #fff;
+    color: #9a9a92;
+    border-top: 1px solid var(--line);
+  }
+  .scr__tabbar :global(svg) {
+    width: calc(var(--u) * 6);
+    height: calc(var(--u) * 6);
+  }
+  .scr__tabbar :global(.is-active) {
+    color: var(--gold);
+  }
+  .scr__tabbar--light :global(.is-active) {
+    color: var(--forest);
+  }
+
+  /* экран 1 */
+  .scr1__hero {
+    position: relative;
+    height: 46%;
+  }
+  .scr1__hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 35%, var(--forest-deep));
+  }
+  .scr1__title {
+    position: absolute;
+    left: calc(var(--u) * 5);
+    right: calc(var(--u) * 5);
+    bottom: calc(var(--u) * 2);
+    z-index: 1;
+    font-family: var(--serif);
+    font-size: calc(var(--u) * 9.5);
+    line-height: 1;
+  }
+  .scr1__row {
+    display: flex;
+    gap: calc(var(--u) * 2.5);
+    padding-inline: calc(var(--u) * 5);
+  }
+  .scr1__card {
+    flex: 1;
+    display: grid;
+    gap: calc(var(--u) * 1.5);
+    font-size: calc(var(--u) * 3.2);
+  }
+  .scr1__card :global(img) {
+    aspect-ratio: 1;
+    border-radius: calc(var(--u) * 3);
+    border: 1px solid rgb(226 188 106 / 0.35);
+  }
+
+  .scr1__promo {
+    margin: calc(var(--u) * 5) calc(var(--u) * 5) 0;
+    padding: calc(var(--u) * 3.5) calc(var(--u) * 4);
+    border-radius: calc(var(--u) * 4);
+    background: linear-gradient(120deg, var(--gold), var(--gold-2));
+    color: var(--forest-deep);
+    display: grid;
+  }
+  .scr1__promo span {
+    font-size: calc(var(--u) * 3);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .scr1__promo b {
+    font-family: var(--serif);
+    font-size: calc(var(--u) * 6.5);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  /* экран 2 */
+  .scr2__hero {
+    height: 44%;
+  }
+  .scr2__body {
+    padding: calc(var(--u) * 5);
+  }
+  .scr2__title {
+    font-family: var(--serif);
+    font-size: calc(var(--u) * 8.5);
+    line-height: 1.05;
+  }
+  .scr2__sub {
+    margin-top: calc(var(--u) * 1.5);
+    color: rgb(242 238 229 / 0.6);
+    font-size: calc(var(--u) * 3.4);
+  }
+  .scr2__body .scr__label {
+    margin-inline: 0;
+  }
+  .scr2__amen {
+    display: flex;
+    justify-content: space-between;
+  }
+  .scr2__amen span {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--u) * 1.2);
+    font-size: calc(var(--u) * 3.2);
+    color: rgb(242 238 229 / 0.75);
+  }
+  .scr2__amen :global(svg) {
+    width: calc(var(--u) * 5.5);
+    height: calc(var(--u) * 5.5);
+    color: var(--gold);
+  }
+  .scr2__price {
+    margin-top: calc(var(--u) * 5);
+    padding: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 4);
+    border-radius: calc(var(--u) * 4);
+    background: rgb(242 238 229 / 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .scr2__price small {
+    display: block;
+    font-size: calc(var(--u) * 3);
+    color: rgb(242 238 229 / 0.55);
+  }
+  .scr2__price b {
+    font-size: calc(var(--u) * 4.6);
+  }
+  .scr2__btn {
+    padding: calc(var(--u) * 2.4) calc(var(--u) * 5);
+    border-radius: 99px;
+    background: var(--gold);
+    color: var(--forest-deep);
+    font-weight: 700;
+    font-size: calc(var(--u) * 3.6);
+  }
+
+  /* экран 3 */
+  .scr3__head {
+    position: relative;
+    padding: calc(var(--u) * 16) calc(var(--u) * 6) calc(var(--u) * 14);
+    background: var(--forest);
+    color: var(--ivory);
+  }
+  .scr3__head .scr__status {
+    color: var(--ivory);
+  }
+  .scr3__head :global(.scr3__logo) {
+    position: absolute;
+    right: calc(var(--u) * 6);
+    top: calc(var(--u) * 15);
+    height: calc(var(--u) * 16);
+    color: var(--gold);
+  }
+  .scr3__hello {
+    font-size: calc(var(--u) * 3.6);
+    color: var(--gold-2);
+  }
+  .scr3__title {
+    font-family: var(--serif);
+    font-size: calc(var(--u) * 9);
+    line-height: 1;
+    max-width: 70%;
+  }
+  .scr3__permit {
+    margin: calc(var(--u) * -8) calc(var(--u) * 5) 0;
+    position: relative;
+    padding: calc(var(--u) * 4);
+    border-radius: calc(var(--u) * 4);
+    background: #fff;
+    box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .scr3__permit b {
+    display: block;
+    font-size: calc(var(--u) * 4);
+  }
+  .scr3__permit small {
+    font-size: calc(var(--u) * 3.2);
+    color: #3a9a6a;
+  }
+  .scr3__ok {
+    display: grid;
+    place-items: center;
+    width: calc(var(--u) * 9);
+    height: calc(var(--u) * 9);
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--gold);
+  }
+  .scr3__ok :global(svg) {
+    width: 55%;
+    height: 55%;
+  }
+  .scr3__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(var(--u) * 2.5);
+    padding: calc(var(--u) * 5);
+  }
+  .scr3__tile {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--u) * 1.5);
+    padding: calc(var(--u) * 3.5) 0;
+    border-radius: calc(var(--u) * 3.5);
+    background: #fff;
+    border: 1px solid var(--line);
+    font-size: calc(var(--u) * 3.2);
+    font-weight: 600;
+  }
+  .scr3__tile :global(svg) {
+    width: calc(var(--u) * 6);
+    height: calc(var(--u) * 6);
+    color: var(--forest);
+  }
+
+  /* экран 4 */
+  .scr4__h {
+    padding: calc(var(--u) * 4) calc(var(--u) * 5) calc(var(--u) * 3);
+    font-family: var(--serif);
+    font-size: calc(var(--u) * 9);
+    color: var(--forest);
+  }
+  .scr4__trip {
+    position: relative;
+    margin-inline: calc(var(--u) * 5);
+    height: 30%;
+    border-radius: calc(var(--u) * 5);
+    overflow: hidden;
+  }
+  .scr4__trip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgb(0 0 0 / 0.65));
+  }
+  .scr4__trip-txt {
+    position: absolute;
+    left: calc(var(--u) * 4);
+    bottom: calc(var(--u) * 3.5);
+    z-index: 1;
+    color: #fff;
+    display: grid;
+  }
+  .scr4__trip-txt small {
+    font-size: calc(var(--u) * 3.2);
+    color: var(--gold-2);
+  }
+  .scr4__trip-txt b {
+    font-size: calc(var(--u) * 4.6);
+  }
+  .scr4__plan {
+    list-style: none;
+    margin: 0 calc(var(--u) * 5);
+    padding: 0;
+    display: grid;
+    gap: calc(var(--u) * 2);
+    font-size: calc(var(--u) * 3.6);
+  }
+  .scr4__plan li {
+    display: flex;
+    gap: calc(var(--u) * 3);
+    padding: calc(var(--u) * 3);
+    border-radius: calc(var(--u) * 3);
+    background: #fff;
+    border: 1px solid var(--line);
+  }
+  .scr4__plan .t {
+    color: var(--sand-ink);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .scr4__support {
+    margin: auto calc(var(--u) * 5) calc(var(--u) * 7);
+    padding: calc(var(--u) * 3.5);
+    border-radius: 99px;
+    background: var(--forest);
+    color: var(--ivory);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--u) * 2);
+    font-weight: 600;
+    font-size: calc(var(--u) * 3.6);
+  }
+  .scr4__support :global(svg) {
+    color: var(--gold);
+  }
+
+  @media (max-width: 960px) {
+    .app__head {
+      grid-template-columns: 1fr;
+    }
+    .app__phones {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+      padding-bottom: 1rem;
+      perspective: none;
+    }
+    .app__phones::-webkit-scrollbar {
+      display: none;
+    }
+    .phone {
+      flex: 0 0 min(66vw, 260px);
+      scroll-snap-align: start;
+    }
+    .phone:nth-child(even) {
+      margin-top: 0;
+    }
+  }
+</style>

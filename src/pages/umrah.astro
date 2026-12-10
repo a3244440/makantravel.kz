@@ -1,0 +1,398 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Marquee from '../components/Marquee.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { photos, alts } from '../data/photos';
+import { umrahPackages, umrahIncluded, faq } from '../data/content';
+import { waHref } from '../data/site';
+
+const journey = [
+  { day: 'День 1', title: 'Вылет и прибытие', text: 'Встреча в аэропорту, трансфер в отель, отдых и вводная беседа с наставником.' },
+  { day: 'Дни 2–5', title: 'Мекка, Умра', text: 'Ихрам, совершение обрядов Умры вместе с группой и наставником, молитвы в Заповедной мечети.' },
+  { day: 'День 6', title: 'Зиярат по Мекке', text: 'Гора Нур, Арафат, Муздалифа, Мина — история, которую видишь своими глазами.' },
+  { day: 'Дни 7–10', title: 'Медина', text: 'Скоростной поезд Харамейн, Мечеть Пророка, Ар-Рауда, мечеть Куба и Ухуд.' },
+  { day: 'День 11', title: 'Возвращение', text: 'Трансфер в аэропорт и перелёт домой — с подарками и воспоминаниями на всю жизнь.' },
+];
+
+const umrahFaq = faq.slice(0, 4);
+---
+
+<Base
+  title="Умра 2027 — пакеты и сопровождение"
+  description="Умра с MAKAN TRAVEL: виза, перелёт, отели у Харама, зиярат по Мекке и Медине, сопровождение наставника. Пакеты Стандарт, Комфорт и Премиум."
+  ogImage={photos.haram}
+  headerTheme="dark"
+>
+  <section class="uh on-dark" data-hero>
+    <div class="uh__media grain" data-parallax-wrap>
+      <Picture
+        src={photos.haram}
+        alt={alts.haram}
+        widths={[640, 960, 1280, 1920]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        loading="eager"
+        fetchpriority="high"
+        class="uh__img"
+        data-parallax-img
+      />
+    </div>
+    <div class="uh__content container">
+      <p class="eyebrow" data-reveal>Umrah · 2027</p>
+      <h1 class="h-hero uh__title" data-split="chars" data-split-delay="0.15">
+        Умра <em class="accent">с заботой</em> о&nbsp;каждой детали
+      </h1>
+      <div class="uh__bottom">
+        <p class="lead" data-reveal>
+          Виза, перелёт, отели у Харама, зиярат и опытный наставник рядом. Вы сосредоточены на поклонении — мы на
+          всём остальном.
+        </p>
+        <div class="uh__actions" data-reveal>
+          <a href="#packages" class="btn btn--gold" data-magnetic>Выбрать пакет <Icon name="arrow-down" class="btn__icon" /></a>
+          <a href={waHref('Здравствуйте! Хочу узнать ближайшие даты Умры.')} class="btn btn--ghost" target="_blank" rel="noopener" data-magnetic>
+            Ближайшие даты
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Marquee items={['Мекка', 'Медина', 'Таваф', 'Саи', 'Зиярат', 'Ар-Рауда', 'Арафат', 'Куба', 'Харамейн']} dark />
+
+  <section class="section pk" id="packages">
+    <div class="container">
+      <header class="pk__head">
+        <p class="eyebrow" data-reveal>Пакеты</p>
+        <h2 class="h2" data-split="lines">Выберите <em class="accent">свой формат</em> Умры</h2>
+        <p class="lead" data-reveal>Стоимость зависит от дат, отелей и состава группы — пришлём точный расчёт в течение дня.</p>
+      </header>
+      <div class="pk__grid">
+        {
+          umrahPackages.map((p) => (
+            <article class:list={['pkg', { 'pkg--featured': p.featured }]} data-reveal>
+              {p.featured && <span class="pkg__badge">Чаще выбирают</span>}
+              <h3 class="pkg__name">{p.name}</h3>
+              <p class="pkg__lead">{p.lead}</p>
+              <ul class="pkg__list">
+                {p.features.map((f) => (
+                  <li>
+                    <Icon name="check" size={18} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={waHref(`Здравствуйте! Интересует Умра, пакет «${p.name}». Подскажите даты и стоимость.`)}
+                class:list={['btn', { 'btn--gold': p.featured, 'btn--ghost': !p.featured }]}
+                target="_blank"
+                rel="noopener"
+                data-magnetic
+              >
+                Рассчитать стоимость
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark jr grain">
+    <div class="container jr__grid">
+      <div class="jr__sticky">
+        <p class="eyebrow" data-reveal>Маршрут</p>
+        <h2 class="h2" data-split="lines">Как проходит <em class="accent">ваша Умра</em></h2>
+        <p class="lead" data-reveal>Пример программы на 11 дней. Порядок городов и длительность подстраиваем под рейсы и ваши пожелания.</p>
+        <figure class="jr__media media" data-clip="arch">
+          <Picture src={photos.madinah} alt={alts.madinah} widths={[480, 720, 960]} sizes="(max-width: 960px) 80vw, 30vw" formats={['avif', 'webp']} data-parallax-img />
+        </figure>
+      </div>
+      <ol class="jr__list" data-steps>
+        {
+          journey.map((j) => (
+            <li class="jr__item" data-reveal>
+              <span class="jr__day">{j.day}</span>
+              <h3 class="h3">{j.title}</h3>
+              <p>{j.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section inc">
+    <div class="container">
+      <header class="pk__head">
+        <p class="eyebrow" data-reveal>Включено в каждый пакет</p>
+        <h2 class="h2" data-split="lines">Больше, чем <em class="accent">просто тур</em></h2>
+      </header>
+      <ul class="inc__grid">
+        {
+          umrahIncluded.map((it, i) => (
+            <li data-reveal>
+              <span class="inc__n">0{i + 1}</span>
+              <h3 class="h3">{it.title}</h3>
+              <p>{it.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={umrahFaq} title="Вопросы об Умре" />
+  <Contact preset="Umrah" />
+</Base>
+
+<style>
+  .uh {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    color: var(--ivory);
+    overflow: clip;
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+  }
+  .uh__media {
+    position: absolute;
+    inset: 0;
+  }
+  .uh__media :global(img) {
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+  }
+  .uh__media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgb(24 38 31 / 0.55) 0%, rgb(24 38 31 / 0.15) 35%, rgb(24 38 31 / 0.92) 100%),
+      linear-gradient(90deg, rgb(24 38 31 / 0.5), transparent 70%);
+  }
+  .uh__content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .uh__title {
+    max-width: 12ch;
+  }
+  .uh .accent {
+    color: var(--gold);
+  }
+  .uh .eyebrow {
+    color: var(--gold);
+  }
+  .uh .lead {
+    color: rgb(242 238 229 / 0.82);
+  }
+  .uh__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .uh__actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .pk__head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 48rem;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .pk__head .h2 {
+    color: var(--forest);
+  }
+  .pk__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem, 2vw, 1.75rem);
+    align-items: stretch;
+  }
+  .pkg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    transition:
+      transform 0.6s var(--ease-out),
+      box-shadow 0.6s var(--ease-out);
+  }
+  .pkg:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 40px 80px -50px rgb(24 38 31 / 0.6);
+  }
+  .pkg--featured {
+    background: var(--forest);
+    color: var(--ivory);
+    border-color: var(--forest);
+  }
+  .pkg__badge {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--forest-deep);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .pkg__name {
+    font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+    font-weight: 400;
+  }
+  .pkg--featured .pkg__name {
+    color: var(--gold-2);
+  }
+  .pkg__lead {
+    color: var(--muted);
+  }
+  .pkg--featured .pkg__lead {
+    color: rgb(242 238 229 / 0.75);
+  }
+  .pkg__list {
+    list-style: none;
+    margin: 0.5rem 0 1rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.8rem;
+    flex: 1;
+  }
+  .pkg--featured .pkg__list {
+    border-color: var(--line-light);
+  }
+  .pkg__list li {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+  }
+  .pkg__list :global(svg) {
+    flex-shrink: 0;
+    color: var(--sand-ink);
+    margin-top: 2px;
+  }
+  .pkg--featured .pkg__list :global(svg) {
+    color: var(--gold);
+  }
+  .pkg .btn {
+    width: 100%;
+  }
+
+  .jr__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(3rem, 7vw, 8rem);
+  }
+  .jr__sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    align-self: start;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .jr__media {
+    aspect-ratio: 4 / 3.4;
+    border-radius: 999px 999px var(--radius) var(--radius);
+    max-width: 420px;
+    margin-top: 1rem;
+  }
+  .jr__media :global(img) {
+    height: 116%;
+  }
+  .jr__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .jr__item {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--line-light);
+    display: grid;
+    gap: 0.75rem;
+  }
+  .jr__item:first-child {
+    padding-top: 0;
+  }
+  .jr__day {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--gold);
+  }
+  .jr__item p {
+    color: rgb(242 238 229 / 0.72);
+    max-width: 32rem;
+  }
+
+  .inc__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .inc__grid li {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--forest);
+  }
+  .inc__n {
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    color: var(--sand-ink);
+  }
+  .inc__grid .h3 {
+    color: var(--forest);
+  }
+  .inc__grid p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 960px) {
+    .pk__grid {
+      grid-template-columns: 1fr;
+      max-width: 560px;
+    }
+    .jr__grid {
+      grid-template-columns: 1fr;
+    }
+    .jr__sticky {
+      position: static;
+    }
+    .inc__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .inc__grid {
+      grid-template-columns: 1fr;
+    }
+    .uh__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>
