@@ -34,7 +34,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
         photo={hero.photo}
         class="hero__bg"
         eager
-        sizes="100vw"
+        sizes="(max-width: 639px) 180vw, 100vw"
         widths={[640, 960, 1280, 1920]}
         style="--ly-pos: 62% 50%; --ly-pos-phone: 50% 60%"
       />
@@ -50,13 +50,13 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       </div></div>
     </section>
 
-    <section class="section" id="directions" style="--hm: 2" aria-labelledby="directions-h">
+    <section class="section" id="directions" aria-labelledby="directions-h">
       <div class="wrap">
         <div class="section-head">
           <h2 id="directions-h">Четыре направления MAKAN</h2>
           <p>Каждую поездку собираем под вас: даты, отели и темп выбираете вы.</p>
         </div>
-        <div class="grid grid--top fill" data-peek>
+        <div class="grid grid--top" data-peek>
           <ul class="rows span-5">
             {directions.map((d) => (
               <li data-peek-to={d.key} tabindex="0">
@@ -66,12 +66,11 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
               </li>
             ))}
           </ul>
-          <div class="frame frame--photo frame--fill span-6 start-7">
+          <div class="frame frame--photo span-6 start-7" style="--ratio: 80%">
             {directions.map((d, i) => (
               <Photo
                 photo={d.photo}
                 class="frame__img"
-                noLazy
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 attrs={i === 0 ? { 'data-peek-for': d.key } : { 'data-peek-for': d.key, hidden: true }}
               />
@@ -87,7 +86,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
         <ol class="mo-ph__list">
           {umrah.chapters.map((c) => (
             <li class="mo-ph__ch">
-              <figure class="mo-ph__pic"><Photo photo={c.photo} sizes="100vw" widths={[640, 960, 1280, 1920]} subject="umrah" /></figure>
+              <figure class="mo-ph__pic"><Photo photo={c.photo} sizes="(max-width: 639px) 185vw, (max-width: 1360px) 92vw, 1280px" widths={[740, 960, 1280, 1920]} subject="umrah" /></figure>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
             </li>
@@ -103,7 +102,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       </div>
     </section>
 
-    <section class="section ground-surface" id="selection" aria-labelledby="selection-h">
+    <section class="section ground-surface" id="selection" style="--hm: 2" aria-labelledby="selection-h">
       <div class="wrap">
         <div class="section-head">
           <h2 id="selection-h">{selection.title}</h2>
@@ -111,7 +110,7 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
         </div>
         <div class="grid">
           {selection.items.map((s) => (
-            <a class="tile card span-4" href="#book">
+            <a class="tile span-4" href="#book">
               <div class="tile__media"><Photo photo={s.photo} sizes="(min-width: 1024px) 33vw, 100vw" /></div>
               <div class="tile__head"><h3>{s.title}</h3><span class="tile__price">{s.place}</span></div>
               <p>{s.text}</p>

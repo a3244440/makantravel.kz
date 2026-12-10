@@ -22,7 +22,7 @@ const { photo, sizes, class: cls, eager = false, noLazy = false, widths = [480, 
 const src = photos[photo];
 const ws = widths.filter((w) => w <= src.width);
 if (!ws.includes(src.width) && ws.length < widths.length) ws.push(src.width);
-const imgs = await Promise.all(ws.map((w) => getImage({ src, width: w, format: 'webp', quality: 74 })));
+const imgs = await Promise.all(ws.map((w) => getImage({ src, width: w, format: 'webp', quality: w >= 1280 ? 62 : 72 })));
 const srcset = imgs.map((im, i) => `${im.src} ${ws[i]}w`).join(', ');
 const mid = imgs[Math.min(1, imgs.length - 1)];
 ---

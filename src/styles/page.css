@@ -1,12 +1,20 @@
 /*
- * Шрифты — локально (@fontsource), с кириллицей: EB Garamond (заголовки) и Jost (текст).
+ * Шрифты — локально, вариативные (одна ось wght), с кириллицей: EB Garamond (заголовки) и Jost (текст).
+ * 4 файла: латиница + кириллица каждого семейства (лицензия SIL OFL, см. public/fonts/LICENSE-*).
  * Всё остальное оформление — из кита Taste Skill (public/assets/system.css и др.).
- * Здесь только то, чего в ките нет: размеры логотипа.
  */
-@import '@fontsource/eb-garamond/400.css';
-@import '@fontsource/eb-garamond/500.css';
-@import '@fontsource/jost/400.css';
-@import '@fontsource/jost/500.css';
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-display: swap; font-weight: 400 800;
+  src: url('/fonts/eb-garamond-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-display: swap; font-weight: 400 800;
+  src: url('/fonts/eb-garamond-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Jost'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url('/fonts/jost-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Jost'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url('/fonts/jost-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 
 /* логотип: эмблема (золото) + надпись */
 .logo { gap: 10px; color: var(--ink); }
@@ -20,3 +28,9 @@
   .logo .logo__emblem { height: 28px; }
   .logo .logo__word { height: 12px; }
 }
+
+/* --p-h группы карточек «Поездка в три шага»: на телефоне три фото заполняют два экрана секции */
+@media (max-width: 639px) { #steps .panel { --p-h: 308px; } }
+
+/* «Выбор MAKAN» на телефоне — одна колонка (рецепт line-up: «At 390. One column»), без одинокой третьей плитки */
+@media (max-width: 639px) { #selection .grid > .tile { grid-column: 1 / -1; --tile-ratio: 10 / 9; } }
