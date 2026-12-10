@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "service",
+ "category": "авторские туры из Казахстана: Умра, люкс-отдых, круизы, семейные поездки",
+ "primary": "Подобрать тур",
+ "rounds": 3,
+ "start": "2026-12-10T10:22:14.642Z",
+ "by": "gate.mjs --start"
+}

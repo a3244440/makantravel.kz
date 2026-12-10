@@ -1,0 +1,22 @@
+/*
+ * Шрифты — локально (@fontsource), с кириллицей: EB Garamond (заголовки) и Jost (текст).
+ * Всё остальное оформление — из кита Taste Skill (public/assets/system.css и др.).
+ * Здесь только то, чего в ките нет: размеры логотипа.
+ */
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/500.css';
+@import '@fontsource/jost/400.css';
+@import '@fontsource/jost/500.css';
+
+/* логотип: эмблема (золото) + надпись */
+.logo { gap: 10px; color: var(--ink); }
+.logo .logo__emblem { height: 34px; width: auto; color: #b49a70; flex: none; }
+.logo .logo__word { height: 15px; width: auto; }
+.ground-inverse .logo, .footer--dark .logo { color: #d8c4a0; }
+.ground-inverse .logo .logo__emblem, .footer--dark .logo .logo__emblem { color: #c8ad7f; }
+.footer .logo .logo__emblem { height: 56px; }
+.footer .logo .logo__word { height: 22px; }
+@media (max-width: 639px) {
+  .logo .logo__emblem { height: 28px; }
+  .logo .logo__word { height: 12px; }
+}

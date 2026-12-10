@@ -1,0 +1,44 @@
+---
+/**
+ * Фото как просит Taste Skill: srcset в WebP, width/height, lazy везде, кроме героя,
+ * data-source / data-subject для проверки. Все кадры сейчас — замены (stand-in) с Wikimedia Commons.
+ */
+import { getImage } from 'astro:assets';
+import { photos, alts, type PhotoKey } from '../data/photos';
+
+interface Props {
+  photo: PhotoKey;
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+  /** не lazy, но и без высокого приоритета (кадры peek-list) */
+  noLazy?: boolean;
+  widths?: number[];
+  subject?: string;
+  style?: string;
+  attrs?: Record<string, string | boolean>;
+}
+const { photo, sizes, class: cls, eager = false, noLazy = false, widths = [480, 800, 1200, 1600], subject = 'destination', style, attrs = {} } = Astro.props;
+const src = photos[photo];
+const ws = widths.filter((w) => w <= src.width);
+if (!ws.includes(src.width) && ws.length < widths.length) ws.push(src.width);
+const imgs = await Promise.all(ws.map((w) => getImage({ src, width: w, format: 'webp', quality: 74 })));
+const srcset = imgs.map((im, i) => `${im.src} ${ws[i]}w`).join(', ');
+const mid = imgs[Math.min(1, imgs.length - 1)];
+---
+<img
+  class={cls}
+  src={mid.src}
+  srcset={srcset}
+  sizes={sizes}
+  width={src.width}
+  height={src.height}
+  alt={alts[photo]}
+  loading={eager || noLazy ? 'eager' : 'lazy'}
+  decoding={eager ? 'auto' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  data-source="stand-in"
+  data-subject={subject}
+  style={style}
+  {...attrs}
+/>

@@ -1,0 +1,45 @@
+---
+/** nav-centre (раздача Taste Skill): слова по центру, логотип слева, главное действие справа. */
+import Logo from './Logo.astro';
+import { nav, primary } from '../data/site';
+import { directions } from '../data/content';
+interface Props { base?: string }
+const { base = '' } = Astro.props; // на внутренних страницах ссылки ведут на «/#…»
+const [first, ...rest] = nav;
+---
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">К содержанию</a>
+    <Logo />
+    <nav class="nav__links" aria-label="Главное меню">
+      <div class="nav__item">
+        <a class="nav__link" href={base + first.href}>{first.label} <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Паломничество</p>
+              <a href={base + '#umrah'}>Умра<span>Медина, Мекка, наставник</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Отдых</p>
+              {directions.slice(1).map((d) => (
+                <a href={base + '#directions'}>{d.name}<span>{d.label}</span></a>
+              ))}
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Идеи</p>
+              <a href={base + '#selection'}>Выбор MAKAN<span>Три маршрута для начала</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {rest.map((n) => <div class="nav__item"><a class="nav__link" href={base + n.href}>{n.label}</a></div>)}
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href={base + '#book'}>{primary}</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>

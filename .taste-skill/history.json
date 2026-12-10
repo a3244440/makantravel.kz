@@ -1,0 +1,21 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "red-hat",
+  "schibsted",
+  "vollkorn"
+ ],
+ "moments": [
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-10T10:22:18.966Z",
+   "seed": "2ed06c86"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-10T10:22:18.966Z",
+   "seed": "2ed06c86"
+  }
+ ]
+}

@@ -11,6 +11,11 @@ import dubai from '../assets/photos/dubai.jpg';
 import cappadocia from '../assets/photos/cappadocia.jpg';
 import alps from '../assets/photos/alps.jpg';
 import istanbul from '../assets/photos/istanbul.jpg';
+import nabawiPiazza from '../assets/photos/nabawiPiazza.jpg';
+import flight from '../assets/photos/flight.jpg';
+import lobby from '../assets/photos/lobby.jpg';
+import suite from '../assets/photos/suite.jpg';
+import minaret from '../assets/photos/minaret.jpg';
 
 /**
  * Фото — Wikimedia Commons под свободными лицензиями (авторство обязательно, см. /credits).
@@ -29,6 +34,11 @@ export const photos = {
   cappadocia,
   alps,
   istanbul,
+  nabawiPiazza,
+  flight,
+  lobby,
+  suite,
+  minaret,
 } satisfies Record<string, ImageMetadata>;
 
 export type PhotoKey = keyof typeof photos;
@@ -45,6 +55,11 @@ export const alts: Record<PhotoKey, string> = {
   cappadocia: 'Воздушные шары над долинами Каппадокии на рассвете',
   alps: 'Маттерхорн на закате, Швейцарские Альпы',
   istanbul: 'Закат над мечетями Стамбула',
+  nabawiPiazza: 'Раскрытые зонты во дворе Мечети Пророка, Медина',
+  flight: 'Крыло самолёта над облаками на рассвете',
+  lobby: 'Лобби отеля с диванами, лампами и деревянными стенами',
+  minaret: 'Минарет Мечети Пророка между раскрытыми зонтами, Медина',
+  suite: 'Светлый номер отеля с большой кроватью и окном в сад',
 };
 
 export const credits: Record<PhotoKey, { author: string; license: string; source: string }> = {
@@ -102,5 +117,30 @@ export const credits: Record<PhotoKey, { author: string; license: string; source
     author: 'Hamdigumus',
     license: 'CC0',
     source: 'https://commons.wikimedia.org/wiki/File:G%C3%BCnbat%C4%B1m%C4%B1,_Sultanahmet_2015-2.jpg',
+  },
+  nabawiPiazza: {
+    author: 'King Eliot',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Masjid_e_Nabawi_Courtyard_Umbrellas.jpg',
+  },
+  flight: {
+    author: 'U.S. Department of Agriculture',
+    license: 'Public domain',
+    source: 'https://commons.wikimedia.org/wiki/File:A_wing_tip_of_an_airplane_(40118125441).jpg',
+  },
+  lobby: {
+    author: 'J o',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Hotel_Forza_Nagasaki_4F_lobby_20170521-001.jpg',
+  },
+  suite: {
+    author: 'Umani.Hotel',
+    license: 'CC BY 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Hotel_Umani_Double_Room_Sea_view_(2).jpg',
+  },
+  minaret: {
+    author: 'Kelantan Jottings',
+    license: 'CC BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Nabawi%27s_between_Umbrellas_-_2010_(4252814234).jpg',
   },
 };

@@ -1,194 +1,46 @@
 ---
+/** footer.closing: финал close-type (строка 1) и тёмный футер footer-dark (строка 2) — раздача Taste Skill. */
 import Logo from './Logo.astro';
-import Icon from './Icon.astro';
-import { nav, site, telHref, waHref } from '../data/site';
-const year = new Date().getFullYear();
+import { primary, site } from '../data/site';
+interface Props { base?: string; close?: boolean }
+const { base = '', close = true } = Astro.props;
+const year = 2026;
 ---
-
-<footer class="footer section--deep">
-  <div class="footer__cta container">
-    <p class="eyebrow">Начните путешествие</p>
-    <a href={waHref()} class="footer__big" target="_blank" rel="noopener" data-magnetic data-cursor="Написать">
-      <span>Напишите нам</span>
-      <span class="footer__big-arrow"><Icon name="arrow-up-right" size={56} /></span>
-    </a>
-  </div>
-
-  <div class="footer__grid container">
-    <div class="footer__brand">
-      <Logo variant="stacked" class="footer__logo" />
-      <p class="footer__note">
-        Ранее — {site.legacyName}. Та же команда, новое имя.
-      </p>
-    </div>
-
-    <div class="footer__col">
-      <h3 class="footer__title">Навигация</h3>
-      <ul>
-        {nav.map((i) => <li><a href={i.href} class="link-underline">{i.label}</a></li>)}
-      </ul>
-    </div>
-
-    <div class="footer__col">
-      <h3 class="footer__title">Контакты</h3>
-      <ul>
-        <li><a href={telHref} class="footer__contact"><Icon name="phone" size={18} /> {site.phone}</a></li>
-        <li><a href={waHref()} class="footer__contact" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>
-        <li><a href={`mailto:${site.email}`} class="footer__contact"><Icon name="mail" size={18} /> {site.email}</a></li>
-        <li class="footer__contact"><Icon name="clock" size={18} /> {site.hours}</li>
-        {site.address && <li class="footer__contact"><Icon name="pin" size={18} /> {site.address}</li>}
-      </ul>
-    </div>
-
-    <div class="footer__col">
-      <h3 class="footer__title">Соцсети</h3>
-      <div class="footer__socials">
-        {site.instagram && (
-          <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram" class="social"><Icon name="instagram" /></a>
-        )}
-        {site.telegram && (
-          <a href={site.telegram} target="_blank" rel="noopener" aria-label="Telegram" class="social"><Icon name="telegram" /></a>
-        )}
-        <a href={waHref()} target="_blank" rel="noopener" aria-label="WhatsApp" class="social"><Icon name="whatsapp" /></a>
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby={close ? 'close-h' : undefined} aria-label={close ? undefined : 'Подвал сайта'}>
+  <div class="wrap">
+    {close && (
+      <div class="closing__cta close--type">
+        <div class="section-head">
+          <h2 id="close-h">Найдём ваше место в мире</h2>
+          <p>Умра, море, круизы и семейные поездки из Казахстана.</p>
+        </div>
+        <a class="btn btn--primary btn--xl" href={base + '#book'}>{primary}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+    )}
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <Logo />
+          <p class="footer__lede">Турагентство из Казахстана. Раньше мы назывались {site.legacyName}.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Направления</h3><ul>
+          <li><a href={base + '#umrah'}>Умра</a></li>
+          <li><a href={base + '#directions'}>Отдых и круизы</a></li>
+          <li><a href={base + '#selection'}>Выбор MAKAN</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Компания</h3><ul>
+          <li><a href={base + '#steps'}>Как мы работаем</a></li>
+          <li><a href={base + '#faq'}>Вопросы</a></li>
+        </ul></div>
+        <div class="span-2 footer__col"><h3>Связь</h3><ul>
+          <li><a href={base + '#book'}>Заявка на тур</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {year} {site.name} &nbsp; <a href="/privacy">Конфиденциальность</a></span>
+        <a class="credits" href="/credits">Фотографии: Wikimedia Commons</a>
       </div>
     </div>
   </div>
-
-  <div class="footer__bottom container">
-    <p>© {year} {site.name}. Все права защищены.</p>
-    <p><a href="/credits" class="link-underline">Фото и лицензии</a></p>
-  </div>
 </footer>
-
-<style>
-  .footer {
-    position: relative;
-    padding-top: clamp(5rem, 10vw, 9rem);
-    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
-    overflow: hidden;
-  }
-  .footer__cta {
-    padding-bottom: clamp(4rem, 8vw, 7rem);
-    border-bottom: 1px solid var(--line-light);
-  }
-  .footer__big {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    margin-top: 1.5rem;
-    font-family: var(--serif);
-    font-size: clamp(3.2rem, 11vw, 11rem);
-    line-height: 0.95;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    transition: color 0.5s var(--ease-out);
-  }
-  .footer__big:hover {
-    color: var(--gold);
-  }
-  .footer__big-arrow {
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    width: clamp(64px, 9vw, 140px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 1px solid currentColor;
-    transition: transform 0.6s var(--ease-out), background-color 0.4s;
-  }
-  .footer__big:hover .footer__big-arrow {
-    transform: rotate(45deg);
-    background: var(--gold);
-    color: var(--forest-deep);
-  }
-  .footer__big-arrow :global(svg) {
-    width: 40%;
-    height: 40%;
-  }
-
-  .footer__grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1.3fr 0.8fr;
-    gap: 3rem;
-    padding-block: clamp(3rem, 6vw, 5rem);
-  }
-  .footer__logo {
-    color: var(--gold);
-    font-size: 14px;
-    align-items: flex-start;
-  }
-  .footer__note {
-    margin-top: 1.5rem;
-    max-width: 18rem;
-    color: rgb(242 238 229 / 0.6);
-    font-size: 0.875rem;
-  }
-  .footer__title {
-    font-family: var(--sans);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.25rem;
-  }
-  .footer__col ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.85rem;
-  }
-  .footer__contact {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: rgb(242 238 229 / 0.85);
-  }
-  a.footer__contact:hover {
-    color: var(--gold);
-  }
-  .footer__socials {
-    display: flex;
-    gap: 0.75rem;
-  }
-  .social {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 1px solid var(--line-light);
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-  }
-  .social:hover {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: var(--forest-deep);
-  }
-  .footer__bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-top: 2rem;
-    border-top: 1px solid var(--line-light);
-    font-size: 0.8125rem;
-    color: rgb(242 238 229 / 0.55);
-  }
-  @media (max-width: 960px) {
-    .footer__grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  @media (max-width: 560px) {
-    .footer__grid {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-    .footer {
-      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
-    }
-  }
-</style>

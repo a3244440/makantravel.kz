@@ -32,10 +32,24 @@ export function waHref(text = 'Здравствуйте! Хочу узнать �
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
+/**
+ * Форма заявки. TODO(Алихан): когда появится сервис форм (Formspree, Getform, свой бэкенд),
+ * впишите его адрес в formEndpoint — system.js отправит заявку туда и покажет подтверждение.
+ * Пока адреса нет, форма открывает письмо на адрес-заглушку .example (так требует Taste Skill,
+ * пока клиент не дал реальный адрес).
+ */
+export const form = {
+  endpoint: '',
+  mailto: 'mailto:zayavka@makantravel.example',
+};
+
+/** Главное действие — одинаковыми словами в шапке, герое, форме, финале и нижней панели телефона. */
+export const primary = 'Подобрать тур';
+
 export const nav = [
-  { href: '/#directions', label: 'Направления' },
-  { href: '/umrah', label: 'Умра' },
-  { href: '/#selection', label: 'Выбор MAKAN' },
-  { href: '/#app', label: 'Приложение' },
-  { href: '/#contact', label: 'Контакты' },
+  { href: '#directions', label: 'Направления' },
+  { href: '#umrah', label: 'Умра' },
+  { href: '#selection', label: 'Выбор MAKAN' },
+  { href: '#steps', label: 'Как мы работаем' },
+  { href: '#faq', label: 'Вопросы' },
 ];

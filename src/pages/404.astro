@@ -1,34 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 ---
-
-<Base title="Страница не найдена">
-  <section class="nf container">
-    <Logo variant="emblem" class="nf__logo" />
-    <p class="eyebrow">Ошибка 404</p>
-    <h1 class="h1">Это место <em class="accent">пока не на карте</em></h1>
-    <p class="lead">Возможно, страница переехала после ребрендинга Smart Travel → MAKAN TRAVEL.</p>
-    <a href="/" class="btn">На главную</a>
-  </section>
+<Base title="Страница не найдена — MAKAN TRAVEL" description="Такой страницы нет. Возможно, она переехала после того, как Smart Travel стал MAKAN TRAVEL.">
+  <Nav base="/" />
+  <main id="top">
+    <section class="section" aria-labelledby="nf-h" style="--h: 1">
+      <div class="wrap stack-6">
+        <p class="t-label muted">Ошибка 404</p>
+        <h1 id="nf-h">Этой страницы нет на карте</h1>
+        <p class="t-lead">Возможно, она переехала после того, как Smart Travel стал MAKAN TRAVEL.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/">На главную</a></div>
+      </div>
+    </section>
+  </main>
+  <Footer base="/" close={false} />
 </Base>
-
-<style>
-  .nf {
-    min-height: 100svh;
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    text-align: center;
-    gap: 1.5rem;
-    padding-top: var(--header-h);
-  }
-  .nf .h1 {
-    color: var(--forest);
-    max-width: 14ch;
-  }
-  .nf__logo {
-    color: var(--sand);
-    height: 5rem;
-  }
-</style>

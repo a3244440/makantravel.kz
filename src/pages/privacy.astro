@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Конфиденциальность — MAKAN TRAVEL" description="Какие данные MAKAN TRAVEL получает из заявки на сайте и как их использует.">
+  <Nav base="/" />
+  <main id="top">
+    <section class="section" aria-labelledby="pr-h" style="--h: 1">
+      <div class="wrap stack-6">
+        <h1 id="pr-h">Конфиденциальность</h1>
+        <!-- TODO(Алихан): согласовать текст с юристом компании (Закон РК «О персональных данных и их защите») -->
+        <div class="faq">
+          <div class="faq__item"><h2 class="t-lead">Какие данные мы получаем</h2><p>Только то, что вы пишете в заявке: имя, телефон, направление, даты и число путешественников.</p></div>
+          <div class="faq__item"><h2 class="t-lead">Зачем они нужны</h2><p>Чтобы связаться с вами, подобрать поездку и оформить бронирования, визы и билеты по вашему согласию.</p></div>
+          <div class="faq__item"><h2 class="t-lead">Кому мы их передаём</h2><p>Только авиакомпаниям, отелям, круизным компаниям и консульствам, без которых поездку не оформить.</p></div>
+          <div class="faq__item"><h2 class="t-lead">Как удалить данные</h2><p>Напишите нам через форму заявки, и мы удалим ваши данные, если по закону их не нужно хранить дальше.</p></div>
+        </div>
+        <p class="t-small muted">Сайт не использует рекламные трекеры и не продаёт данные.</p>
+      </div>
+    </section>
+  </main>
+  <Footer base="/" close={false} />
+</Base>

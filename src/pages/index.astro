@@ -1,24 +1,205 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import Directions from '../components/Directions.astro';
-import UmrahTeaser from '../components/UmrahTeaser.astro';
-import Selection from '../components/Selection.astro';
-import Process from '../components/Process.astro';
-import AppShowcase from '../components/AppShowcase.astro';
-import Faq from '../components/Faq.astro';
-import Contact from '../components/Contact.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Photo from '../components/Photo.astro';
+import { primary, form } from '../data/site';
+import { hero, directions, umrah, statement, selection, steps, faq } from '../data/content';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
 ---
 
-<Base>
-  <Hero />
-  <Marquee />
-  <Directions />
-  <UmrahTeaser />
-  <Selection />
-  <Process />
-  <AppShowcase />
-  <Faq />
-  <Contact />
+<Base
+  home
+  title="MAKAN TRAVEL: Умра и путешествия из Казахстана"
+  description="Умра с наставником, отдых высокого класса, круизы и семейные поездки из Казахстана. Ранее Smart Travel. Куратор на связи 24/7."
+>
+  <!-- type: service (турагентство: людей нанимают собрать поездку)
+       deal: hero photo (data-calm left, слова в плашке), nav nav-centre, close close-type, footer footer-dark,
+             rhythm surface-pairs (#selection + #faq на --surface), buttons tonal, mark arc → заменён логотипом клиента
+       palette: brand (цвета клиента: ivory #F2EEE5, charcoal #292A27, forest #263B32 как действие), type garamond
+             (EB Garamond / Jost — первые три пары раздачи не поддерживают кириллицу)
+       moments: photo-chapters (#umrah), word-highlight (#about)
+       План по экранам: docs/plan.md -->
+  <Nav />
+
+  <main id="top">
+    <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+      <Photo
+        photo={hero.photo}
+        class="hero__bg"
+        eager
+        sizes="100vw"
+        widths={[640, 960, 1280, 1920]}
+        style="--ly-pos: 62% 50%; --ly-pos-phone: 50% 60%"
+      />
+      <div class="wrap"><div class="hero-text">
+        <div class="hero__text">
+          <h1 id="hero-h">{hero.title}</h1>
+          <p class="hero__lead">{hero.lead}</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#book">{primary}<Fragment set:html={arrow} /></a>
+            <a class="btn btn--secondary" href="#directions">Смотреть направления</a>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="section" id="directions" style="--hm: 2" aria-labelledby="directions-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="directions-h">Четыре направления MAKAN</h2>
+          <p>Каждую поездку собираем под вас: даты, отели и темп выбираете вы.</p>
+        </div>
+        <div class="grid grid--top fill" data-peek>
+          <ul class="rows span-5">
+            {directions.map((d) => (
+              <li data-peek-to={d.key} tabindex="0">
+                <span class="rows__name">{d.name}</span>
+                <p>{d.text}</p>
+                <span class="rows__value">{d.label}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="frame frame--photo frame--fill span-6 start-7">
+            {directions.map((d, i) => (
+              <Photo
+                photo={d.photo}
+                class="frame__img"
+                noLazy
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                attrs={i === 0 ? { 'data-peek-for': d.key } : { 'data-peek-for': d.key, hidden: true }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="umrah" data-moment="photo-chapters" aria-labelledby="umrah-h">
+      <div class="wrap mo-ph">
+        <div class="mo-ph__head"><h2 id="umrah-h">{umrah.title}</h2><p>{umrah.lead}</p></div>
+        <ol class="mo-ph__list">
+          {umrah.chapters.map((c) => (
+            <li class="mo-ph__ch">
+              <figure class="mo-ph__pic"><Photo photo={c.photo} sizes="100vw" widths={[640, 960, 1280, 1920]} subject="umrah" /></figure>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section statement" id="about" data-moment="word-highlight" aria-label={statement.label}>
+      <div class="wrap">
+        <p class="t-label">{statement.label}</p>
+        <p class="mo-wh__text" set:html={statement.html} />
+      </div>
+    </section>
+
+    <section class="section ground-surface" id="selection" aria-labelledby="selection-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="selection-h">{selection.title}</h2>
+          <p>{selection.lead}</p>
+        </div>
+        <div class="grid">
+          {selection.items.map((s) => (
+            <a class="tile card span-4" href="#book">
+              <div class="tile__media"><Photo photo={s.photo} sizes="(min-width: 1024px) 33vw, 100vw" /></div>
+              <div class="tile__head"><h3>{s.title}</h3><span class="tile__price">{s.place}</span></div>
+              <p>{s.text}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section ground-surface" id="faq" aria-labelledby="faq-h">
+      <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+      <div class="wrap">
+        <div class="grid grid--top">
+          <div class="span-5 stack-4">
+            <h2 id="faq-h">Вопросы о поездках</h2>
+            <p class="muted">Не нашли свой вопрос? Задайте его в заявке, куратор ответит.</p>
+            <a class="link" href="#book">Задать вопрос</a>
+          </div>
+          <div class="faq span-6 start-7">
+            {faq.map((f) => (
+              <div class="faq__item"><h3>{f.q}</h3><p>{f.a}</p></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="steps" style="--hm: 2" aria-labelledby="steps-h">
+      <div class="wrap">
+        <div class="section-head"><h2 id="steps-h">{steps.title}</h2></div>
+        <div class="grid">
+          {steps.items.map((s, i) => (
+            <article class="card card--row card--open span-4">
+              <span class="step-num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <div class="panel"><Photo photo={s.photo} class="frame__img" sizes="(min-width: 1024px) 33vw, 100vw" subject="travel" /></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="book" aria-labelledby="book-h">
+      <div class="wrap">
+        <div class="grid grid--top">
+          <div class="span-5 stack-4">
+            <h2 id="book-h">Заявка на поездку</h2>
+            <p>Напишите, куда и когда хотите поехать. Куратор свяжется с вами, уточнит детали и пришлёт варианты с полной ценой.</p>
+            <p class="muted">Заявка ни к чему не обязывает.</p>
+            <div class="frame frame--photo" style="--ratio: 66%"><Photo photo="minaret" class="frame__img" sizes="(min-width: 1024px) 40vw, 100vw" subject="umrah" /></div>
+          </div>
+          <form
+            class="form span-6 start-7"
+            action={form.mailto}
+            method="post"
+            enctype="text/plain"
+            data-endpoint={form.endpoint}
+            data-sent="Заявка у нас. Куратор свяжется с вами."
+            novalidate
+          >
+            <div class="field"><label for="f-name">Имя</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+              <p class="field__error" id="f-name-err" hidden>Напишите, как к вам обращаться.</p></div>
+            <div class="field"><label for="f-phone">Телефон или WhatsApp</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-phone-err" />
+              <p class="field__error" id="f-phone-err" hidden>Напишите номер, по которому вам удобно ответить.</p></div>
+            <div class="field"><label for="f-dir">Направление</label>
+              <input id="f-dir" name="direction" type="text" autocomplete="off" list="f-dir-list" required aria-describedby="f-dir-err" />
+              <datalist id="f-dir-list">{directions.map((d) => <option value={d.name} />)}</datalist>
+              <p class="field__error" id="f-dir-err" hidden>Напишите, куда хотите поехать: Умра, море, круиз.</p></div>
+            <div class="field"><label for="f-dates">Даты</label>
+              <input id="f-dates" name="dates" type="text" autocomplete="off" required aria-describedby="f-dates-err" />
+              <p class="field__error" id="f-dates-err" hidden>Напишите примерные даты или месяц.</p></div>
+            <div class="field"><label for="f-people">Сколько человек</label>
+              <input id="f-people" name="people" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="f-people-err" />
+              <p class="field__error" id="f-people-err" hidden>Напишите число путешественников.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">{primary}</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <nav class="actionbar" aria-label="Быстрые действия">
+    <a class="btn btn--primary" href="#book">{primary}</a>
+  </nav>
 </Base>

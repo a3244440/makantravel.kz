@@ -1,61 +1,10 @@
 ---
-/**
- * Логотип MAKAN TRAVEL (вариант 03), векторизован из утверждённого макета.
- * Цвет наследуется через currentColor: зелёный на светлом, золото на тёмном.
- *  variant="horizontal" — эмблема + надпись в строку (шапка)
- *  variant="stacked"    — эмблема над надписью (футер, прелоадер)
- *  variant="emblem"     — только знак
- */
-import emblemRaw from '../assets/brand/emblem.svg?raw';
-import wordRaw from '../assets/brand/word.svg?raw';
-
-interface Props {
-  variant?: 'horizontal' | 'stacked' | 'emblem';
-  class?: string;
-  title?: string;
-}
-const { variant = 'horizontal', class: cls = '', title = 'MAKAN TRAVEL' } = Astro.props;
-
-const strip = (s: string) => s.replace(/<svg[^>]*>/, '').replace('</svg>', '');
-const vb = (s: string) => s.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 100 100';
-const emblem = { body: strip(emblemRaw), viewBox: vb(emblemRaw) };
-const word = { body: strip(wordRaw), viewBox: vb(wordRaw) };
+/** Логотип MAKAN TRAVEL (вариант 03): эмблема и надпись — векторы из утверждённого макета. */
+import emblem from '../assets/brand/emblem.svg?raw';
+import word from '../assets/brand/word.svg?raw';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const em = emblem.replace('<svg ', '<svg class="logo__emblem" aria-hidden="true" focusable="false" ');
+const wd = word.replace('<svg ', '<svg class="logo__word" aria-hidden="true" focusable="false" ');
 ---
-
-<span class:list={['logo', `logo--${variant}`, cls]} role="img" aria-label={title}>
-  <svg class="logo__emblem" viewBox={emblem.viewBox} aria-hidden="true" set:html={emblem.body} />
-  {variant !== 'emblem' && <svg class="logo__word" viewBox={word.viewBox} aria-hidden="true" set:html={word.body} />}
-</span>
-
-<style>
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    color: inherit;
-    line-height: 0;
-  }
-  .logo svg {
-    height: 100%;
-    width: auto;
-  }
-  .logo--horizontal {
-    gap: 0.7em;
-    height: 2.6em;
-  }
-  .logo--horizontal .logo__word {
-    height: 56%;
-  }
-  .logo--stacked {
-    flex-direction: column;
-    gap: 0.9em;
-  }
-  .logo--stacked .logo__emblem {
-    height: 6em;
-  }
-  .logo--stacked .logo__word {
-    height: 1.9em;
-  }
-  .logo--emblem {
-    height: 3em;
-  }
-</style>
+<a class:list={['nav__logo', 'logo', cls]} href="#top" aria-label="MAKAN TRAVEL, наверх страницы"><Fragment set:html={em} /><Fragment set:html={wd} /></a>

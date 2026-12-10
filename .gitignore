@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 .DS_Store
+shots/
+.taste-skill/chrome-*/
+.taste-skill/gate/
