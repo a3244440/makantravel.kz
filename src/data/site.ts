@@ -26,6 +26,10 @@ export const site = {
   hours: 'Ежедневно, 09:00–21:00',
 } as const;
 
+/** Пока в site.ts заглушки, телефон и WhatsApp на сайт не выводятся, а форма открывает письмо. */
+export const hasPhone = !site.phone.includes('000-00-00');
+export const hasWhatsapp = site.whatsapp !== '77000000000';
+
 export const telHref = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
 
 export function waHref(text = 'Здравствуйте! Хочу узнать о путешествии с MAKAN TRAVEL.') {
@@ -33,23 +37,21 @@ export function waHref(text = 'Здравствуйте! Хочу узнать �
 }
 
 /**
- * Форма заявки. TODO(Алихан): когда появится сервис форм (Formspree, Getform, свой бэкенд),
- * впишите его адрес в formEndpoint — system.js отправит заявку туда и покажет подтверждение.
- * Пока адреса нет, форма открывает письмо на адрес-заглушку .example (так требует Taste Skill,
- * пока клиент не дал реальный адрес).
+ * Форма заявки. Пока нет сервера, заявка открывается в WhatsApp готовым сообщением.
+ * TODO(Алихан): если подключите сервис форм (Formspree, Getform, свой бэкенд), впишите адрес в endpoint —
+ * тогда форма отправит данные туда и покажет подтверждение, а WhatsApp останется запасным вариантом.
  */
 export const form = {
   endpoint: '',
-  mailto: 'mailto:zayavka@makantravel.example',
 };
 
-/** Главное действие — одинаковыми словами в шапке, герое, форме, финале и нижней панели телефона. */
+/** Главное действие — одинаково в шапке, первом экране, форме и нижней панели телефона. */
 export const primary = 'Подобрать тур';
 
 export const nav = [
   { href: '#directions', label: 'Направления' },
   { href: '#umrah', label: 'Умра' },
   { href: '#selection', label: 'Выбор MAKAN' },
-  { href: '#steps', label: 'Как мы работаем' },
+  { href: '#approach', label: 'Как мы работаем' },
   { href: '#faq', label: 'Вопросы' },
 ];

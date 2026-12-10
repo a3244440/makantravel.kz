@@ -1,0 +1,68 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { directions } from '../data/content';
+---
+<section class="dir section" id="directions" aria-labelledby="dir-title">
+  <div class="wrap">
+    <div class="dir__top">
+      <div class="head">
+        <div class="head__kicker" data-reveal>Все направления</div>
+        <h2 id="dir-title" data-split>Четыре способа путешествовать с нами</h2>
+      </div>
+      <p class="dir__lead muted" data-reveal>Каждую поездку собираем под вас: даты, отели и темп выбираете вы.</p>
+    </div>
+
+    <ul class="dir__list" data-acc>
+      {directions.map((d, i) => (
+        <li class:list={["dir__item", i === 0 && "is-open"]} data-acc-item>
+          <a class="dir__card" href={d.href}>
+            <Photo photo={d.photo} class="dir__img" sizes="(max-width: 900px) 92vw, 50vw" widths={[480, 800, 1200]} />
+            <span class="dir__shade" aria-hidden="true"></span>
+            <span class="dir__label">{d.label}</span>
+            <span class="dir__vert" aria-hidden="true">{d.name}</span>
+            <span class="dir__body">
+              <span class="dir__name">{d.name}</span>
+              <span class="dir__text">{d.text}</span>
+              <span class="dir__more">Подробнее <Icon name="arrow" size={16} /></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .dir { background: var(--ivory); }
+  .dir__top { display: flex; justify-content: space-between; align-items: end; gap: 2rem 4rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .dir__lead { max-width: 22rem; }
+  .dir__list { display: flex; gap: 1rem; height: clamp(520px, 68vh, 680px); }
+  .dir__item { flex: 1; min-width: 0; transition: flex 0.9s var(--ease); }
+  .dir__item.is-open { flex: 3.4; }
+  .dir__card { position: relative; display: block; height: 100%; border-radius: var(--r-lg); overflow: hidden; color: var(--ivory); isolation: isolate; }
+  .dir__card :global(.dir__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.08); transition: transform 1.4s var(--ease); }
+  .dir__item.is-open :global(.dir__img) { transform: scale(1); }
+  .dir__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 36, 29, 0.15) 30%, rgba(14, 36, 29, 0.85)); transition: background-color 0.6s; }
+  .dir__item:not(.is-open) .dir__shade { background-color: rgba(14, 36, 29, 0.35); }
+  .dir__label { position: absolute; left: 1.5rem; top: 1.5rem; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.8125rem; background: rgba(242, 238, 229, 0.16); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+  .dir__body { position: absolute; left: 1.75rem; right: 1.75rem; bottom: 1.75rem; display: grid; gap: 0.75rem; }
+  .dir__name { font-family: var(--font-display); font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.6rem); line-height: 1.05; }
+  .dir__text, .dir__more { max-width: 26rem; opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.7s var(--ease); }
+  .dir__text { color: rgba(242, 238, 229, 0.85); }
+  .dir__more { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--gold-soft); }
+  .dir__item.is-open .dir__text, .dir__item.is-open .dir__more { opacity: 1; transform: none; transition-delay: 0.3s; }
+  .dir__vert { position: absolute; left: 1.5rem; bottom: 1.75rem; writing-mode: vertical-rl; rotate: 180deg; max-height: calc(100% - 6rem); font-family: var(--font-display); font-size: clamp(1.3rem, 1rem + 0.8vw, 1.9rem); line-height: 1; white-space: nowrap; transition: opacity 0.4s; }
+  .dir__item.is-open .dir__vert { opacity: 0; }
+  .dir__item:not(.is-open) .dir__body { opacity: 0; }
+  .dir__body { transition: opacity 0.4s 0.2s; }
+
+  @media (max-width: 900px) {
+    .dir__list { flex-direction: column; height: auto; }
+    .dir__item, .dir__item.is-open { flex: none; height: 440px; }
+    .dir__vert { display: none; }
+    .dir__item:not(.is-open) .dir__body { opacity: 1; }
+    .dir__text, .dir__more { opacity: 1; transform: none; }
+    .dir__item :global(.dir__img) { transform: none; }
+  }
+</style>

@@ -1,7 +1,8 @@
 # MAKAN TRAVEL — сайт makantravel.kz
 
 Сайт туристического агентства MAKAN TRAVEL (ранее Smart Travel).
-Статический сайт на **Astro 7**, собран по скиллу **Taste Skill 2.5.1** (design-taste-frontend): его дизайн-система лежит в `public/assets/` (system.css, system.js, motion, moments). План страницы и раздача — в [`docs/plan.md`](docs/plan.md).
+Статический сайт на **Astro 7** с анимациями на **GSAP 3** (ScrollTrigger, SplitText, DrawSVG, MotionPath) и плавным скроллом **Lenis**.
+Дизайн — по референсам Nutriva, Balkan Bros, HETH и брендборду RICHA: дорогой изумрудно-золотой бренд. План и решения — в [`docs/plan.md`](docs/plan.md).
 
 ## Быстрый старт
 
@@ -16,45 +17,52 @@ npm run preview   # посмотреть сборку локально
 
 ## Что заменить перед запуском
 
-- **`src/data/site.ts`** — контакты (TODO) и `form.endpoint` — адрес сервиса форм (Formspree, Getform, свой бэкенд). Пока адреса нет, форма открывает письмо на заглушку `zayavka@makantravel.example`.
-- **`src/data/content.ts`** — все тексты главной. Список утверждений, которые нужно подтвердить у Алины, — в `docs/plan.md`.
-- **`src/assets/photos/`** — фото. Сейчас все 16 — свободные фото с Wikimedia Commons (авторы на `/credits`). Свои фото кладите с теми же именами и обновите `credits` в `src/data/photos.ts`.
+- **`src/data/site.ts`** — телефон, WhatsApp, Instagram, адрес (помечены TODO). Пока там заглушки, телефон и WhatsApp
+  на сайт не выводятся, а форма открывает письмо на `info@makantravel.kz`. Как только впишете реальный WhatsApp,
+  форма начнёт открывать WhatsApp с готовым сообщением. Если подключите сервис форм — впишите адрес в `form.endpoint`.
+- **`src/data/content.ts`** — все тексты главной. Что подтвердить у Алины — в `docs/plan.md`.
+- **`src/assets/photos/`** — фото. Сейчас все 15 — свободные фото с Wikimedia Commons (авторы на `/credits`).
+  Свои фото кладите с теми же именами и обновите `credits` в `src/data/photos.ts`.
 
 ## Структура
 
 ```
-public/assets/     кит Taste Skill (не редактировать: гейт сверяет файлы с оригиналом)
-public/fonts/      EB Garamond и Jost, вариативные woff2 с кириллицей (SIL OFL)
-src/assets/brand/  логотип (вариант 03), SVG, цвет через currentColor
+public/fonts/      Tenor Sans + Manrope, woff2 с кириллицей (SIL OFL, лицензии рядом)
+src/assets/brand/  логотип (вариант 03): эмблема и надпись, SVG, цвет через currentColor
 src/assets/photos/ фото (Astro делает WebP и srcset)
-src/components/    Nav (nav-centre), Footer (close-type + footer-dark), Logo, Photo
-src/data/          site.ts (контакты, форма, главное действие), content.ts (тексты), photos.ts (фото, alt, авторы)
-src/layouts/       Base.astro: SEO, Open Graph, JSON-LD, подключение кита и моментов
+src/components/    Header (меню), Preloader, Hero, Marquee, Manifest (манифест + 4 шага), Directions,
+                   Umrah, Selection, Trust, Faq, Contact, Footer, Logo, Photo, Icon
+src/data/          site.ts (контакты, форма, меню), content.ts (тексты), photos.ts (фото, alt, авторы)
+src/layouts/       Base.astro: SEO, Open Graph, JSON-LD, включение анимаций
+src/scripts/       motion.ts: меню, форма, FAQ и все анимации
+src/styles/        global.css: цвета, шрифты, кнопки, общие стили
 src/pages/         / · /credits · /privacy · 404
-src/styles/page.css шрифты и размеры логотипа (единственный CSS вне кита)
 tools/install-skills.sh  установка дизайн-скиллов Claude Code
 ```
 
 ## Дизайн-система
 
-Цвета клиента через `start.mjs brand`: ivory `#F2EEE5` (фон), charcoal `#292A27` (текст и тёмный футер),
-forest `#263B32` (главная кнопка), золото `#B49A70` — в логотипе. Шрифты: **EB Garamond** (заголовки) + **Jost** (текст).
+| | |
+|---|---|
+| Цвета | onyx `#0E241D`, emerald `#17392E`, forest `#263B32`, jade `#B7CDBF`, ivory `#F2EEE5`, gold `#C2A36B` (золото для текста на светлом — `#7A6139`) |
+| Шрифты | **Tenor Sans** — заголовки (близок к Belleza из брендборда RICHA, но с кириллицей); **Manrope** — текст и крупные утверждения (гротеск как у Balkan Bros / HETH) |
+| Узор | арки в стиле ар-деко (`.arches`), рамки-арки вокруг фото |
 
-Движение по правилам скилла: герой появляется один раз при загрузке; два «момента» — фото-главы Умры по скроллу
-и подсветка слов в утверждении; ховеры (кнопки, подчёркивания, зум фото в плитках). Никаких появлений блоков
-при скролле, параллакса и каруселей. При «Уменьшить движение» всё стоит на месте и видно сразу.
+### Анимации
 
-## Проверки Taste Skill
+- заставка при первом заходе: эмблема заполняется золотом, счётчик 0–100, занавес уходит вверх (один раз за сессию);
+- первый экран: огромные слова «ПУТЕШЕСТВИЯ / со смыслом» выезжают по буквам, арка с фото раскрывается снизу,
+  фото в арке сменяются каждые 5 с, стеклянные карточки парят и следуют за курсором, при скролле слова разъезжаются;
+- заголовки появляются по строкам (SplitText), блоки — с подъёмом; золотое подчёркивание под «место»;
+- бегущая строка городов ускоряется и меняет направление вместе со скроллом;
+- пунктир «Как мы работаем» рисуется по скроллу, точки загораются;
+- маршрут Умры: линия рисуется, точка-путешественник едет по ней;
+- «Выбор MAKAN»: рамки-арки и шторка фото; значки доверия: кольца рисуются; параллакс фото;
+- направления раскрываются при наведении; FAQ раскрывается плавно; кнопки «магнитные», заливка золотом;
+- плавный скролл Lenis, шапка прячется при скролле вниз и появляется при скролле вверх.
 
-```bash
-npm run build
-S=~/.claude/skills/design-taste-frontend
-node $S/scripts/copy-lint.mjs dist/index.html --kind service
-node $S/assets/layout/check.mjs --url dist/index.html --root dist --profile .taste-skill/chrome-check --sizes 1440x900,1024x768,820x1180,768x1024,390x844
-node $S/scripts/perf.mjs dist/index.html --root dist --profile .taste-skill/chrome-perf
-node $S/scripts/gate.mjs --start dist/index.html --root dist --kind service --new   # новый цикл гейта после больших правок
-node $S/scripts/gate.mjs dist/index.html
-```
+При «Уменьшить движение» в системе анимации выключаются и весь контент виден сразу. Если скрипт не загрузился,
+контент показывается через 3 секунды.
 
 ## Домены и деплой
 

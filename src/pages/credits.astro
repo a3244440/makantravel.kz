@@ -1,27 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
 import { credits, alts, type PhotoKey } from '../data/photos';
 ---
 <Base title="Фотографии и лицензии — MAKAN TRAVEL" description="Авторы фотографий на сайте MAKAN TRAVEL и лицензии, по которым они используются.">
-  <Nav base="/" />
-  <main id="top">
-    <section class="section" aria-labelledby="cr-h" style="--h: 1">
-      <div class="wrap stack-6">
-        <h1 id="cr-h">Фотографии и лицензии</h1>
-        <p class="t-lead">Фотографии взяты с Wikimedia Commons и используются по свободным лицензиям с указанием авторов.</p>
-        <ul class="rows">
-          {(Object.keys(credits) as PhotoKey[]).map((k) => (
-            <li>
-              <span class="rows__name">{alts[k]}</span>
-              <p>{credits[k].author}, {credits[k].license}</p>
-              <span class="rows__value"><a class="link" href={credits[k].source} rel="noopener">Источник</a></span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  </main>
-  <Footer base="/" close={false} />
+  <section class="page" aria-labelledby="cr-h">
+    <div class="wrap">
+      <h1 id="cr-h">Фотографии и лицензии</h1>
+      <p class="lead">Фотографии взяты с Wikimedia Commons и используются по свободным лицензиям с указанием авторов.</p>
+      <ul class="page__list">
+        {(Object.keys(credits) as PhotoKey[]).map((k) => (
+          <li>
+            <h2>{alts[k]}</h2>
+            <p class="muted">{credits[k].author}, {credits[k].license}</p>
+            <a class="link" href={credits[k].source} rel="noopener">Источник</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </Base>

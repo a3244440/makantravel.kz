@@ -1,0 +1,62 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { selection } from '../data/content';
+---
+<section class="sel dark section" id="selection" aria-labelledby="sel-title">
+  <div class="arches"></div>
+  <div class="wrap">
+    <div class="sel__top">
+      <div class="head">
+        <div class="head__kicker" data-reveal>{selection.kicker}</div>
+        <h2 id="sel-title" data-split>{selection.title}</h2>
+      </div>
+      <a class="link sel__all" href="#contact" data-reveal>Обсудить свой маршрут <Icon name="arrow-up" size={16} /></a>
+    </div>
+
+    <ul class="sel__list">
+      {selection.items.map((it, i) => (
+        <li class="sel__item" data-sel style={`--d:${i}`}>
+          <a class="sel__card" href="#contact">
+            <span class="sel__pic">
+              <span class="sel__frame" aria-hidden="true" data-frame></span>
+              <span class="sel__img zoom" data-clip><Photo photo={it.photo} sizes="(max-width: 900px) 86vw, 30vw" widths={[480, 720, 960]} /></span>
+            </span>
+            <span class="sel__meta">
+              <span class="sel__place">{it.place}</span>
+              <span class="sel__title">{it.title}</span>
+              <span class="sel__text">{it.text}</span>
+            </span>
+            <span class="sel__go" aria-hidden="true"><Icon name="arrow-up" size={18} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sel { background: radial-gradient(80% 60% at 50% 0%, #1f4a3b, var(--emerald) 60%); overflow: hidden; }
+  .sel__top { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .sel__all { color: var(--gold-soft); }
+  .sel__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+  .sel__item:nth-child(2) { translate: 0 3.5rem; }
+  .sel__card { position: relative; display: grid; gap: 1.5rem; }
+  .sel__pic { position: relative; display: block; padding: 12px; }
+  .sel__frame { position: absolute; inset: 0; border: 1px solid rgba(194, 163, 107, 0.75); border-radius: 999px 999px 8px 8px; pointer-events: none; transition: border-color 0.5s; }
+  .sel__card:hover .sel__frame { border-color: var(--gold-soft); }
+  .sel__img { display: block; aspect-ratio: 5 / 7; border-radius: 999px 999px 4px 4px; overflow: hidden; }
+  .sel__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .sel__meta { display: grid; gap: 0.4rem; padding-inline: 0.25rem; }
+  .sel__place { font-size: var(--t-sm); color: var(--gold); }
+  .sel__title { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.15; }
+  .sel__text { color: rgba(242, 238, 229, 0.7); font-size: 0.9375rem; max-width: 22rem; }
+  .sel__go { position: absolute; right: 1.75rem; top: 42%; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--onyx); transform: translateY(-50%) scale(0.6); opacity: 0; transition: transform 0.5s var(--ease), opacity 0.4s; }
+  .sel__card:hover .sel__go, .sel__card:focus-visible .sel__go { transform: translateY(-50%) scale(1); opacity: 1; }
+
+  @media (max-width: 900px) {
+    .sel__list { grid-template-columns: 1fr; gap: 3rem; }
+    .sel__item:nth-child(2) { translate: none; }
+    .sel__go { opacity: 1; transform: translateY(-50%) scale(0.85); top: 40%; }
+  }
+</style>

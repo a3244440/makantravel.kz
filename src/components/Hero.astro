@@ -1,0 +1,159 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { hero } from '../data/content';
+import { primary } from '../data/site';
+---
+<section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="arches hero__arches"></div>
+
+  <h1 class="hero__title" id="hero-title">
+    <span class="hero__giant hero__giant--top" data-hero-word>{hero.top}</span>
+    <span class="hero__giant hero__giant--bottom" data-hero-word>{hero.bottom}</span>
+  </h1>
+
+  <div class="hero__arch" data-hero-arch>
+    {hero.arch.map((p, i) => (
+      <Photo photo={p} eager={i === 0} class:list={['hero__arch-img', i === 0 && 'is-active']} sizes="(max-width: 760px) 72vw, 30vw" widths={[480, 720, 960, 1280]} />
+    ))}
+    <span class="hero__arch-frame" aria-hidden="true"></span>
+  </div>
+
+  <div class="hero__cards">
+    <a class="hcard hcard--glass hcard--umrah" href="#umrah" data-hero-card data-depth="0.6">
+      <span class="hcard__thumb"><Photo photo="nabawiPiazza" sizes="56px" widths={[160]} /></span>
+      <span class="hcard__text"><b>Умра с наставником</b><span>Медина и Мекка, отели у мечетей</span></span>
+    </a>
+
+    <a class="hcard hcard--photo hcard--hotels" href="#selection" data-hero-card data-depth="1">
+      <span class="hcard__img zoom"><Photo photo="suite" sizes="(max-width: 760px) 40vw, 200px" widths={[320, 480]} /></span>
+      <span class="hcard__play"><Icon name="play" size={14} /> Выбор MAKAN</span>
+      <span class="hcard__caption">Отели, в которых мы уверены</span>
+    </a>
+
+    <a class="hcard hcard--jade hcard--select" href="#directions" data-hero-card>
+      <span class="hcard__head"><b>Четыре направления</b><Icon name="arrow-up" size={20} /></span>
+      <span class="hcard__sub">Умра, отдых высокого класса, круизы и семейные поездки</span>
+      <span class="hcard__tags"><i>Umrah</i><i>Luxury</i><i>Cruise</i><i>Family</i></span>
+    </a>
+
+    <div class="hcard hcard--glass hcard--care" data-hero-card data-depth="0.8">
+      <span class="hcard__pulse" aria-hidden="true"></span>
+      <span class="hcard__text"><b>Куратор 24/7</b><span>на связи, пока вы в пути</span></span>
+    </div>
+  </div>
+
+  <div class="hero__aside">
+    <p class="hero__lead" data-hero-fade>{hero.lead}</p>
+    <div class="hero__actions" data-hero-fade>
+      <a class="btn btn--gold" href="#contact" data-magnetic>{primary}<Icon name="arrow" /></a>
+      <a class="btn btn--ghost-light" href="#directions">Направления</a>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#manifest" aria-label="Листать дальше">
+    <span class="hero__scroll-ring" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><defs><path id="ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring">MAKAN TRAVEL · ВАШЕ МЕСТО В МИРЕ · </textPath></text></svg>
+    </span>
+    <Icon name="arrow" class="hero__scroll-arrow" size={18} />
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative; min-height: max(100svh, 760px); overflow: hidden; isolation: isolate;
+    color: var(--ivory);
+    background:
+      radial-gradient(60% 55% at 50% 62%, rgba(183, 205, 191, 0.34), transparent 70%),
+      radial-gradient(90% 70% at 50% 100%, #2c5243 0%, transparent 70%),
+      linear-gradient(180deg, var(--onyx) 0%, var(--emerald) 55%, #234a3c 100%);
+    display: grid;
+  }
+  .hero__glow { position: absolute; left: 50%; top: 58%; width: 60vmax; height: 60vmax; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(217, 196, 155, 0.22), transparent 60%); filter: blur(20px); z-index: -1; }
+  .hero__arches { opacity: 0.06; mask-image: linear-gradient(180deg, transparent, #000 40%, #000 70%, transparent); }
+
+  .hero__title { position: absolute; inset: 0; pointer-events: none; font-weight: 400; margin: 0; }
+  .hero__giant { position: absolute; display: block; font-family: var(--font-display); line-height: 0.9; letter-spacing: -0.02em; color: #f7f3ea; white-space: nowrap;
+    text-shadow: 0 30px 60px rgba(0, 0, 0, 0.18); }
+  .hero__giant--top { left: var(--pad); top: calc(var(--header-h) + 5vh); font-size: var(--t-giant); text-transform: uppercase; z-index: 1; color: #e9ece4; }
+  .hero__giant--bottom { right: var(--pad); top: 52%; font-size: calc(var(--t-giant) * 0.92); z-index: 4; color: #faf7f0; }
+
+  .hero__arch { position: absolute; z-index: 3; left: 50%; bottom: 0; translate: -50% 0; width: clamp(260px, 27vw, 420px); height: min(66vh, 620px); border-radius: 999px 999px 0 0; overflow: hidden; box-shadow: 0 -30px 80px rgba(0, 0, 0, 0.25); }
+  .hero__arch :global(.hero__arch-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s var(--ease), transform 7s linear; transform: scale(1.12); }
+  .hero__arch :global(.hero__arch-img.is-active) { opacity: 1; transform: scale(1); }
+  .hero__arch-frame { position: absolute; inset: 10px 10px 0; border: 1px solid rgba(217, 196, 155, 0.7); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
+
+  /* карточки */
+  .hero__cards { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .hcard { position: absolute; pointer-events: auto; color: var(--ivory); border-radius: 14px; transition: background-color 0.4s; }
+  .hcard--glass { display: flex; align-items: center; gap: 0.85rem; padding: 0.7rem 1.1rem 0.7rem 0.7rem; background: rgba(14, 36, 29, 0.42); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 20px 40px rgba(0, 0, 0, 0.18); }
+  a.hcard--glass:hover { background: rgba(14, 36, 29, 0.6); }
+  .hcard__thumb { width: 52px; height: 52px; border-radius: 10px; overflow: hidden; flex: none; }
+  .hcard__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hcard__text { display: grid; line-height: 1.35; font-size: 0.8125rem; }
+  .hcard__text b { font-weight: 600; font-size: 0.9375rem; }
+  .hcard__text span { color: rgba(242, 238, 229, 0.75); }
+
+  .hcard--umrah { left: calc(var(--pad) + 22vw); top: 47%; animation: float 7s ease-in-out infinite; }
+  .hcard--care { left: calc(50% + 2vw); bottom: 7%; animation: float 8s ease-in-out -2s infinite; }
+  .hcard__pulse { width: 12px; height: 12px; margin: 0 0.3rem 0 0.4rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(194, 163, 107, 0.6); animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(194, 163, 107, 0); } 100% { box-shadow: 0 0 0 0 rgba(194, 163, 107, 0); } }
+
+  .hcard--photo { right: var(--pad); top: calc(var(--header-h) + 24vh); width: 210px; display: grid; gap: 0.6rem; animation: float 9s ease-in-out -4s infinite; }
+  .hcard__img { display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; }
+  .hcard__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hcard__play { position: absolute; right: 10px; top: 10px; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.7rem 0.35rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: rgba(14, 36, 29, 0.55); backdrop-filter: blur(8px); }
+  .hcard__caption { font-size: 0.8125rem; color: rgba(242, 238, 229, 0.8); }
+
+  .hcard--jade { left: var(--pad); bottom: 0; width: min(340px, 26vw); padding: 1.6rem 1.6rem 1.8rem; border-radius: 14px 14px 0 0; background: rgba(205, 222, 210, 0.92); color: var(--onyx); display: grid; gap: 0.75rem; }
+  .hcard--jade { transition: background-color 0.4s, padding 0.5s var(--ease); }
+  .hcard--jade:hover { padding-bottom: 2.2rem; background: rgba(221, 232, 223, 0.97); }
+  .hcard__head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+  .hcard__head b { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
+  .hcard__head :global(svg) { transition: transform 0.5s var(--ease); }
+  .hcard--jade:hover .hcard__head :global(svg) { transform: translate(3px, -3px); }
+  .hcard__sub { font-size: 0.875rem; color: #34443c; }
+  .hcard__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .hcard__tags i { font-style: normal; font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(14, 36, 29, 0.25); }
+
+  .hero__aside { position: absolute; z-index: 5; right: var(--pad); bottom: 6vh; width: min(380px, 27vw); display: grid; gap: 1.5rem; }
+  .hero__lead { padding-left: 1.25rem; border-left: 2px solid var(--gold); font-size: 1.0625rem; line-height: 1.55; color: rgba(242, 238, 229, 0.88); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .hero__scroll { position: absolute; z-index: 5; left: var(--pad); top: 50%; width: 92px; height: 92px; display: grid; place-items: center; color: var(--gold-soft); }
+  .hero__scroll-ring { position: absolute; inset: 0; animation: spin 18s linear infinite; }
+  .hero__scroll-ring svg { width: 100%; height: 100%; overflow: visible; }
+  .hero__scroll-ring text { font-size: 8.4px; letter-spacing: 0.16em; fill: currentColor; font-family: var(--font-text); }
+  .hero__scroll :global(.hero__scroll-arrow) { rotate: 90deg; }
+
+  @media (min-width: 1081px) and (max-height: 820px) {
+    .hcard--umrah { top: 50%; }
+  }
+  @media (max-width: 1080px) and (min-width: 761px) {
+    .hcard--jade { width: 300px; }
+    .hero__aside { width: 300px; }
+    .hcard--umrah { left: var(--pad); top: 44%; }
+    .hcard--care { display: none; }
+  }
+
+  /* телефон: слова, арка, карточки и текст идут потоком */
+  @media (max-width: 760px) {
+    .hero { min-height: 0; display: flex; flex-direction: column; padding: calc(var(--header-h) + 1.5rem) 0 2.5rem; }
+    .hero__title { position: relative; inset: auto; height: auto; order: 1; padding-inline: var(--pad); }
+    .hero__giant { position: relative; inset: auto; }
+    .hero__giant--top { font-size: 11vw; top: 0; left: 0; }
+    .hero__giant--bottom { font-size: 12.4vw; top: auto; right: auto; text-align: right; margin-top: -0.1em; z-index: 4; }
+    .hero__arch { order: 2; position: relative; left: auto; translate: none; margin: -1.6rem auto 0; width: 66vw; height: 88vw; border-radius: 999px 999px 18px 18px; }
+    .hero__arch-frame { inset: 8px; border-bottom: 1px solid rgba(217, 196, 155, 0.7); border-radius: 999px 999px 12px 12px; }
+    .hero__cards { position: relative; order: 3; inset: auto; display: flex; justify-content: center; padding-inline: var(--pad); margin-top: -2rem; }
+    .hcard { position: relative; inset: auto !important; flex: none; }
+    .hcard--photo, .hcard--care, .hcard--jade { display: none; }
+    .hcard--jade { width: 72vw; border-radius: 14px; padding: 1.2rem; animation: none; }
+    .hcard--umrah { align-self: end; animation: none; }
+    .hero__cards::-webkit-scrollbar { display: none; }
+    .hero__aside { order: 4; position: relative; inset: auto; width: auto; padding: 1.75rem var(--pad) 0; }
+    .hero__actions .btn { flex: 1 1 auto; }
+    .hero__scroll { display: none; }
+  }
+</style>

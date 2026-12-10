@@ -1,0 +1,65 @@
+---
+import Logo from './Logo.astro';
+import { nav, primary } from '../data/site';
+interface Props { base?: string }
+const { base = '' } = Astro.props;
+---
+<header class="hdr" data-header>
+  <div class="wrap hdr__bar">
+    <Logo href={base || '#top'} />
+    <nav class="hdr__nav" aria-label="Главное меню">
+      {nav.map((n) => <a class="hdr__link" href={base + n.href}><span data-hover-text={n.label}>{n.label}</span></a>)}
+    </nav>
+    <a class="btn btn--gold hdr__cta" href={base + '#contact'} data-magnetic>{primary}</a>
+    <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню" data-menu-toggle>
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="menu" id="menu" data-menu hidden>
+    <div class="arches"></div>
+    <nav class="wrap menu__nav" aria-label="Меню">
+      {nav.map((n, i) => (
+        <a class="menu__link" href={base + n.href} data-menu-link><span class="menu__num">{String(i + 1).padStart(2, '0')}</span>{n.label}</a>
+      ))}
+      <a class="btn btn--gold menu__cta" href={base + '#contact'} data-menu-link>{primary}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--ivory); transition: background-color 0.5s var(--ease), transform 0.6s var(--ease), color 0.4s; }
+  .hdr__bar { height: var(--header-h); display: flex; align-items: center; gap: 2rem; }
+  .hdr__nav { margin-inline: auto; display: flex; gap: clamp(1rem, 2.2vw, 2.25rem); }
+  .hdr__link { position: relative; font-size: 0.9375rem; overflow: hidden; display: inline-block; height: 1.6em; line-height: 1.6; }
+  .hdr__link span { display: inline-block; transition: transform 0.5s var(--ease); }
+  .hdr__link span::after { content: attr(data-hover-text); position: absolute; left: 0; top: 100%; color: var(--gold); }
+  .hdr__link:hover span, .hdr__link:focus-visible span { transform: translateY(-100%); }
+  .hdr__cta { min-height: 46px; padding: 0 1.3rem; font-size: 0.875rem; }
+  :global(.hdr.is-scrolled) { background: rgba(14, 36, 29, 0.82); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); }
+  :global(.hdr.is-hidden) { transform: translateY(-100%); }
+  .hdr__toggle { display: none; width: 48px; height: 48px; margin-left: auto; position: relative; z-index: 2; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(242, 238, 229, 0.35); }
+  .hdr__toggle span { position: absolute; left: 15px; right: 15px; height: 1.5px; background: currentColor; transition: transform 0.5s var(--ease); }
+  .hdr__toggle span:first-child { top: 20px; }
+  .hdr__toggle span:last-child { top: 27px; }
+  .hdr__toggle[aria-expanded='true'] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .hdr__toggle[aria-expanded='true'] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+  .menu { position: fixed; inset: 0; z-index: 1; background: var(--onyx); clip-path: circle(0% at calc(100% - 44px) 34px); transition: clip-path 0.8s var(--ease-in-out); padding-top: calc(var(--header-h) + 2rem); overflow: auto; }
+  .menu[hidden] { display: block; visibility: hidden; }
+  :global(.menu.is-open) { clip-path: circle(150% at calc(100% - 44px) 34px); visibility: visible; }
+  .menu__nav { position: relative; display: grid; gap: 0.25rem; }
+  .menu__link { display: flex; align-items: baseline; gap: 1rem; font-family: var(--font-display); font-size: clamp(2rem, 9vw, 3.5rem); line-height: 1.25; padding: 0.35rem 0; border-bottom: 1px solid var(--line-dark); opacity: 0; transform: translateY(24px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), color 0.3s; }
+  .menu__num { font-family: var(--font-text); font-size: 0.8125rem; color: var(--gold); }
+  .menu__link:hover { color: var(--gold); }
+  :global(.menu.is-open) .menu__link { opacity: 1; transform: none; }
+  :global(.menu.is-open) .menu__link:nth-child(2) { transition-delay: 0.05s; }
+  :global(.menu.is-open) .menu__link:nth-child(3) { transition-delay: 0.1s; }
+  :global(.menu.is-open) .menu__link:nth-child(4) { transition-delay: 0.15s; }
+  :global(.menu.is-open) .menu__link:nth-child(5) { transition-delay: 0.2s; }
+  .menu__cta { margin-top: 2rem; justify-self: start; }
+
+  @media (max-width: 1080px) {
+    .hdr__nav, .hdr__cta { display: none; }
+    .hdr__toggle { display: block; }
+  }
+</style>

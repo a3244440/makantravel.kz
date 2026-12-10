@@ -1,0 +1,62 @@
+---
+import { manifest, approach } from '../data/content';
+const dots = ['#c2a36b', '#b7cdbf', '#7fa58f', '#f2eee5'];
+---
+<section class="mf dark section" id="manifest" aria-labelledby="mf-title">
+  <div class="arches mf__arches"></div>
+  <div class="wrap">
+    <div class="head__kicker" data-reveal>{manifest.kicker}</div>
+    <h2 class="mf__statement" id="mf-title" data-split set:html={manifest.html} />
+    <p class="mf__note muted" data-reveal>{manifest.note}</p>
+
+    <div class="ap" id="approach">
+      <div class="ap__head">
+        <div class="head__kicker" data-reveal>{approach.kicker}</div>
+        <h3 class="ap__title" data-split>{approach.title}</h3>
+      </div>
+      <div class="ap__wrap" data-steps>
+      <span class="ap__line" aria-hidden="true" data-line></span>
+      <ol class="ap__steps">
+        {approach.steps.map((s, i) => (
+          <li class="ap__step" data-step>
+            <span class="ap__dot" style={`--c:${dots[i]}`} aria-hidden="true"></span>
+            <span class="ap__num">Шаг {i + 1}</span>
+            <h4 class="ap__name">{s.title}</h4>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mf { overflow: hidden; background: linear-gradient(180deg, var(--onyx), #102b22); }
+  .mf__arches { opacity: 0.05; mask-image: radial-gradient(70% 60% at 85% 20%, #000, transparent); }
+  .mf__statement { margin-top: 2rem; max-width: 22em; font-family: var(--font-text); font-weight: 300; font-size: var(--t-statement); line-height: 1.18; letter-spacing: -0.025em; }
+  .mf__statement :global(u) { text-decoration: none; position: relative; white-space: nowrap; color: var(--gold-soft); }
+  .mf__statement :global(u)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.02em; height: 2px; background: var(--gold); transform-origin: left; transform: scaleX(var(--u, 1)); }
+  :global(.motion) .mf__statement :global(u)::after { --u: 0; transition: transform 1.2s var(--ease) 0.5s; }
+  :global(.motion) .mf__statement.is-in :global(u)::after { transform: scaleX(1); }
+  .mf__note { margin-top: 2rem; max-width: 34rem; }
+
+  .ap { margin-top: clamp(5rem, 10vw, 9rem); display: grid; gap: 3.5rem; }
+  .ap__head { display: grid; gap: 1.25rem; }
+  .ap__title { font-size: var(--t-h2); }
+  .ap__wrap { position: relative; }
+  .ap__steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .ap__line { position: absolute; left: 0; right: 0; top: 7px; height: 1.5px; background: repeating-linear-gradient(90deg, rgba(242, 238, 229, 0.4) 0 6px, transparent 6px 14px); transform-origin: left; transform: scaleX(var(--p, 1)); }
+  .ap__step { position: relative; display: grid; gap: 0.6rem; align-content: start; padding-top: 2.75rem; }
+  .ap__dot { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 6px var(--onyx), 0 0 0 7px rgba(242, 238, 229, 0.15); }
+  .ap__num { font-size: var(--t-sm); color: var(--gold); }
+  .ap__name { font-family: var(--font-display); font-weight: 400; font-size: var(--t-h3); }
+  .ap__step p { font-size: 0.9375rem; max-width: 22rem; }
+
+  @media (max-width: 900px) {
+    .ap__steps { grid-template-columns: 1fr; gap: 2.25rem; padding-left: 2.5rem; }
+    .ap__line { left: 7px; right: auto; top: 0.6rem; bottom: 0; width: 1.5px; height: auto; background: repeating-linear-gradient(180deg, rgba(242, 238, 229, 0.4) 0 6px, transparent 6px 14px); transform-origin: top; transform: scaleY(var(--p, 1)); }
+    .ap__step { padding-top: 0; }
+    .ap__dot { left: -2.5rem; top: 0.35rem; }
+  }
+</style>

@@ -1,46 +1,58 @@
 ---
-/** footer.closing: финал close-type (строка 1) и тёмный футер footer-dark (строка 2) — раздача Taste Skill. */
 import Logo from './Logo.astro';
-import { primary, site } from '../data/site';
-interface Props { base?: string; close?: boolean }
-const { base = '', close = true } = Astro.props;
-const year = 2026;
+import word from '../assets/brand/word.svg?raw';
+import { site, nav, telHref, waHref, hasPhone, hasWhatsapp } from '../data/site';
+interface Props { base?: string }
+const { base = '' } = Astro.props;
+const year = new Date().getFullYear();
+const big = word.replace('<svg ', '<svg class="ft__word" aria-hidden="true" ');
 ---
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby={close ? 'close-h' : undefined} aria-label={close ? undefined : 'Подвал сайта'}>
+<footer class="ft">
   <div class="wrap">
-    {close && (
-      <div class="closing__cta close--type">
-        <div class="section-head">
-          <h2 id="close-h">Найдём ваше место в мире</h2>
-          <p>Умра, море, круизы и семейные поездки из Казахстана.</p>
-        </div>
-        <a class="btn btn--primary btn--xl" href={base + '#book'}>{primary}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="ft__cols">
+      <div class="ft__brand">
+        <Logo href={base || '#top'} />
+        <p>{site.tagline}. Ранее {site.legacyName}.</p>
       </div>
-    )}
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <Logo />
-          <p class="footer__lede">Турагентство из Казахстана. Раньше мы назывались {site.legacyName}.</p>
-        </div>
-        <div class="span-2 start-7 footer__col"><h3>Направления</h3><ul>
-          <li><a href={base + '#umrah'}>Умра</a></li>
-          <li><a href={base + '#directions'}>Отдых и круизы</a></li>
-          <li><a href={base + '#selection'}>Выбор MAKAN</a></li>
-        </ul></div>
-        <div class="span-2 footer__col"><h3>Компания</h3><ul>
-          <li><a href={base + '#steps'}>Как мы работаем</a></li>
-          <li><a href={base + '#faq'}>Вопросы</a></li>
-        </ul></div>
-        <div class="span-2 footer__col"><h3>Сайт</h3><ul>
-          <li><a href="/privacy">Конфиденциальность</a></li>
-          <li><a href="/credits">Авторы фото</a></li>
-        </ul></div>
+      <nav class="ft__col" aria-label="Разделы">
+        <b>Разделы</b>
+        {nav.map((n) => <a class="link" href={base + n.href}>{n.label}</a>)}
+      </nav>
+      <div class="ft__col">
+        <b>Связаться</b>
+        {hasWhatsapp && <a class="link" href={waHref()} target="_blank" rel="noopener">WhatsApp</a>}
+        {hasPhone && <a class="link" href={telHref}>{site.phone}</a>}
+        <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+        {site.instagram && <a class="link" href={site.instagram} target="_blank" rel="noopener">Instagram</a>}
       </div>
-      <div class="footer__legal">
-        <span>&copy; {year} {site.name}</span>
-        <a class="credits" href="/credits">Фотографии: Wikimedia Commons</a>
+      <div class="ft__col">
+        <b>Режим работы</b>
+        <span>{site.hours}</span>
+        <span>Куратор в поездке — 24/7</span>
+        {site.address && <span>{site.address}</span>}
       </div>
     </div>
+    <div class="ft__legal">
+      <span>© {year} {site.name}</span>
+      <a class="link" href="/privacy/">Политика конфиденциальности</a>
+      <a class="link" href="/credits/">Авторы фотографий</a>
+    </div>
+    <div class="ft__big" data-footer-word><Fragment set:html={big} /></div>
   </div>
 </footer>
+
+<style>
+  .ft { background: var(--onyx); color: var(--ivory); padding-top: clamp(4rem, 8vw, 7rem); overflow: hidden; }
+  .ft__cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; }
+  .ft__brand { display: grid; gap: 1.25rem; align-content: start; color: var(--gold); }
+  .ft__brand p { color: rgba(242, 238, 229, 0.65); max-width: 18rem; font-size: 0.9375rem; }
+  .ft__col { display: grid; gap: 0.7rem; align-content: start; justify-items: start; font-size: 0.9375rem; color: rgba(242, 238, 229, 0.8); }
+  .ft__col b { font-weight: 600; color: var(--gold); margin-bottom: 0.35rem; font-size: var(--t-sm); }
+  .ft__col .link { font-weight: 400; padding-bottom: 2px; }
+  .ft__big { padding-block: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); color: var(--gold); overflow: hidden; }
+  .ft__big :global(.ft__word) { width: 100%; height: auto; }
+  .ft__legal { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; padding-block: 2rem; margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line-dark); font-size: var(--t-sm); color: rgba(242, 238, 229, 0.6); }
+  .ft__legal span { margin-right: auto; }
+  .ft__legal .link { font-weight: 400; padding-bottom: 2px; }
+  @media (max-width: 900px) { .ft__cols { grid-template-columns: 1fr 1fr; } .ft__brand { grid-column: 1 / -1; } }
+</style>

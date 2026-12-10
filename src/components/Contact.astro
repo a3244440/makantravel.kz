@@ -1,0 +1,92 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { contact, directions } from '../data/content';
+import { site, telHref, waHref, form, primary, hasPhone, hasWhatsapp } from '../data/site';
+---
+<section class="ct dark section" id="contact" aria-labelledby="ct-title">
+  <div class="arches ct__arches"></div>
+  <div class="wrap ct__grid">
+    <div class="ct__intro">
+      <div class="head">
+        <div class="head__kicker" data-reveal>Заявка</div>
+        <h2 id="ct-title" data-split>{contact.title}</h2>
+        <p data-reveal>{contact.lead}</p>
+      </div>
+      <div class="ct__photo" data-reveal><Photo photo={contact.photo} sizes="(max-width: 900px) 60vw, 22vw" widths={[480, 720]} /></div>
+      <ul class="ct__direct" data-reveal>
+        {hasWhatsapp && <li><a class="link" href={waHref()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>}
+        {hasPhone && <li><a class="link" href={telHref}>{site.phone}</a></li>}
+        <li><a class="link" href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+    </div>
+
+    <form class="ct__form" data-lead-form data-endpoint={form.endpoint} data-wa={hasWhatsapp ? site.whatsapp : ''} data-email={site.email} novalidate>
+      <div class="field" data-reveal>
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required />
+        <label for="f-name">Как к вам обращаться</label>
+      </div>
+      <div class="field" data-reveal>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required />
+        <label for="f-phone">Телефон или WhatsApp</label>
+      </div>
+      <fieldset class="ct__chips" data-reveal>
+        <legend>Что вас интересует</legend>
+        {directions.map((d, i) => (
+          <label class="chip"><input type="radio" name="direction" value={d.name} checked={i === 0} /><span>{d.name}</span></label>
+        ))}
+      </fieldset>
+      <div class="field" data-reveal>
+        <input id="f-when" name="when" type="text" placeholder=" " />
+        <label for="f-when">Когда и на сколько человек</label>
+      </div>
+      <div class="field" data-reveal>
+        <textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea>
+        <label for="f-msg">Пожелания (необязательно)</label>
+      </div>
+      <p class="ct__error" role="alert" data-form-error hidden>Укажите имя и телефон, чтобы куратор мог с вами связаться.</p>
+      <div class="ct__submit" data-reveal>
+        <button class="btn btn--gold" type="submit" data-magnetic>{primary}<Icon name="arrow" /></button>
+        <p class="ct__hint">{form.endpoint ? 'Куратор свяжется с вами.' : hasWhatsapp ? 'Откроется WhatsApp с готовым сообщением.' : 'Откроется почта с готовым письмом.'} Отправляя заявку, вы соглашаетесь с <a class="link" href="/privacy/">политикой конфиденциальности</a>.</p>
+      </div>
+      <p class="ct__done" role="status" data-form-done hidden>Заявка отправлена. Куратор напишет вам в рабочее время.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .ct { background: linear-gradient(180deg, var(--emerald), var(--onyx)); overflow: hidden; }
+  .ct__arches { opacity: 0.06; mask-image: linear-gradient(90deg, #000, transparent 60%); }
+  .ct__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem clamp(3rem, 8vw, 8rem); }
+  .ct__intro { display: grid; gap: 2.5rem; align-content: start; }
+  .ct__photo { width: min(260px, 60%); aspect-ratio: 3 / 4; border-radius: 999px 999px var(--r-md) var(--r-md); overflow: hidden; }
+  .ct__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ct__direct { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; color: var(--gold-soft); }
+
+  .ct__form { display: grid; gap: 1.75rem; align-content: start; padding: clamp(1.75rem, 3.5vw, 3rem); border-radius: var(--r-lg); background: rgba(242, 238, 229, 0.05); box-shadow: inset 0 0 0 1px var(--line-dark); backdrop-filter: blur(6px); }
+  .field { position: relative; }
+  .field input, .field textarea { width: 100%; padding: 1.6rem 0 0.7rem; border: 0; border-bottom: 1px solid rgba(242, 238, 229, 0.3); background: transparent; color: var(--ivory); font: inherit; font-size: 1.0625rem; border-radius: 0; resize: vertical; transition: border-color 0.3s; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+  .field input:focus-visible, .field textarea:focus-visible { box-shadow: 0 2px 0 0 var(--gold); }
+  .field label { position: absolute; left: 0; top: 1.6rem; color: rgba(242, 238, 229, 0.6); pointer-events: none; transform-origin: left top; transition: transform 0.4s var(--ease), color 0.3s; }
+  .field input:focus + label, .field input:not(:placeholder-shown) + label,
+  .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label { transform: translateY(-1.35rem) scale(0.8); color: var(--gold); }
+  .field [aria-invalid='true'] { border-color: #e7a08a; }
+
+  .ct__chips { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .ct__chips legend { width: 100%; margin-bottom: 0.85rem; color: rgba(242, 238, 229, 0.6); font-size: var(--t-sm); }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; }
+  .chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; font-size: 0.9rem; box-shadow: inset 0 0 0 1px rgba(242, 238, 229, 0.3); transition: background-color 0.3s, color 0.3s, box-shadow 0.3s; }
+  .chip:hover span { box-shadow: inset 0 0 0 1px var(--gold); }
+  .chip input:checked + span { background: var(--gold); color: var(--onyx); box-shadow: none; }
+  .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .ct__submit { display: grid; gap: 1rem; justify-items: start; }
+  .ct__hint { font-size: var(--t-sm); color: rgba(242, 238, 229, 0.6); max-width: 30rem; }
+  .ct__hint .link { padding-bottom: 0; font-weight: 500; color: rgba(242, 238, 229, 0.85); }
+  .ct__error { color: #f0b9a6; }
+  .ct__done { color: var(--gold-soft); }
+
+  @media (max-width: 900px) { .ct__grid { grid-template-columns: 1fr; } .ct__photo { display: none; } .ct__submit .btn { width: 100%; } }
+</style>

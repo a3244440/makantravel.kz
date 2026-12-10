@@ -1,0 +1,85 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { umrah } from '../data/content';
+import { primary } from '../data/site';
+---
+<section class="um section" id="umrah" aria-labelledby="um-title">
+  <div class="wrap um__grid">
+    <div class="um__intro">
+      <div class="head">
+        <div class="head__kicker" data-reveal>{umrah.kicker}</div>
+        <h2 id="um-title" data-split>{umrah.title}</h2>
+        <p data-reveal>{umrah.lead}</p>
+      </div>
+      <a class="btn" href="#contact" data-magnetic data-reveal>{primary}<Icon name="arrow" /></a>
+    </div>
+
+    <div class="um__photos">
+      <div class="um__arch" data-parallax="-8"><Photo photo={umrah.photo} sizes="(max-width: 900px) 70vw, 28vw" widths={[480, 800, 1100]} /></div>
+      <div class="um__small zoom" data-parallax="10"><Photo photo={umrah.photo2} sizes="(max-width: 900px) 46vw, 16vw" widths={[320, 480, 720]} /></div>
+    </div>
+
+    <div class="um__route" data-route>
+      <div class="um__route-head">
+        <h3>Маршрут паломника</h3>
+        <span class="um__badge">Группа или индивидуально</span>
+      </div>
+      <svg class="um__path" viewBox="0 0 600 120" aria-hidden="true">
+        <path id="um-path" d="M10 92 C 120 92, 150 30, 210 34 S 330 96, 390 70 S 520 18, 590 28" fill="none" data-route-path />
+        <circle r="7" class="um__traveller" data-route-dot cx="10" cy="92" />
+      </svg>
+      <ol class="um__stops">
+        {umrah.route.map((r) => (
+          <li data-stop><b>{r.city}</b><span>{r.note}</span></li>
+        ))}
+      </ol>
+    </div>
+
+    <ul class="um__inc">
+      {umrah.included.map((it) => (
+        <li data-reveal>
+          <span class="um__icon"><Icon name={it.icon} size={26} /></span>
+          <h3>{it.title}</h3>
+          <p class="muted">{it.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .um { background: linear-gradient(180deg, var(--ivory), var(--jade-soft)); overflow: hidden; }
+  .um__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 6vw, 6rem); align-items: center; }
+  .um__intro { display: grid; gap: 2.25rem; justify-items: start; }
+  .um__photos { position: relative; height: clamp(440px, 56vw, 640px); }
+  .um__arch { position: absolute; right: 8%; top: 0; width: 66%; height: 100%; border-radius: 999px 999px var(--r-lg) var(--r-lg); overflow: hidden; }
+  .um__arch::after { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(217, 196, 155, 0.8); border-radius: inherit; pointer-events: none; }
+  .um__arch :global(img), .um__small :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .um__small { position: absolute; left: 0; bottom: 8%; width: 38%; aspect-ratio: 3 / 4; border-radius: var(--r-md); box-shadow: 0 30px 60px rgba(14, 36, 29, 0.25); border: 6px solid var(--paper); }
+
+  .um__route { grid-column: 1 / -1; background: var(--forest); color: var(--ivory); border-radius: var(--r-lg); padding: clamp(1.75rem, 3vw, 3rem); display: grid; gap: 1.5rem; position: relative; overflow: hidden; }
+  .um__route::before { content: ''; position: absolute; inset: auto -10% -60% auto; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(183, 205, 191, 0.18), transparent 65%); }
+  .um__route-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .um__badge { font-size: var(--t-sm); padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(194, 163, 107, 0.18); color: var(--gold-soft); }
+  .um__path { width: 100%; height: auto; aspect-ratio: 5 / 1; overflow: visible; }
+  .um__path path { stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; }
+  .um__traveller { fill: var(--ivory); stroke: var(--gold); stroke-width: 3; }
+  .um__stops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .um__stops li { display: grid; gap: 0.2rem; padding-top: 1rem; border-top: 1px solid var(--line-dark); }
+  .um__stops b { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+  .um__stops span { font-size: var(--t-sm); color: rgba(242, 238, 229, 0.7); }
+
+  .um__inc { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .um__inc li { background: var(--paper); border-radius: var(--r-lg); padding: 2rem; display: grid; gap: 0.75rem; align-content: start; transition: transform 0.5s var(--ease), box-shadow 0.5s; }
+  .um__inc li:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(14, 36, 29, 0.1); }
+  .um__icon { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: var(--gold-ink); box-shadow: inset 0 0 0 1px rgba(194, 163, 107, 0.6); margin-bottom: 0.5rem; transition: background-color 0.4s, color 0.4s; }
+  .um__inc li:hover .um__icon { background: var(--gold); color: var(--onyx); }
+
+  @media (max-width: 900px) {
+    .um__grid { grid-template-columns: 1fr; }
+    .um__photos { height: 120vw; max-height: 620px; }
+    .um__stops { grid-template-columns: 1fr 1fr; row-gap: 1.25rem; }
+    .um__inc { grid-template-columns: 1fr; }
+  }
+</style>

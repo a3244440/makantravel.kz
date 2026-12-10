@@ -1,19 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
 ---
 <Base title="Страница не найдена — MAKAN TRAVEL" description="Такой страницы нет. Возможно, она переехала после того, как Smart Travel стал MAKAN TRAVEL.">
-  <Nav base="/" />
-  <main id="top">
-    <section class="section" aria-labelledby="nf-h" style="--h: 1">
-      <div class="wrap stack-6">
-        <p class="t-label muted">Ошибка 404</p>
-        <h1 id="nf-h">Этой страницы нет на карте</h1>
-        <p class="t-lead">Возможно, она переехала после того, как Smart Travel стал MAKAN TRAVEL.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/">На главную</a></div>
-      </div>
-    </section>
-  </main>
-  <Footer base="/" close={false} />
+  <section class="page" aria-labelledby="nf-h">
+    <div class="wrap">
+      <div class="head__kicker">Ошибка 404</div>
+      <h1 id="nf-h" style="margin-top:1.5rem">Этой страницы нет на карте</h1>
+      <p class="lead">Возможно, она переехала после того, как Smart Travel стал MAKAN TRAVEL.</p>
+      <p style="margin-top:2.5rem"><a class="btn" href="/">На главную</a></p>
+    </div>
+  </section>
 </Base>

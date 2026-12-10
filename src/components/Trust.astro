@@ -1,0 +1,41 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { trust } from '../data/content';
+---
+<section class="tr" aria-labelledby="tr-title">
+  <div class="tr__bg" data-parallax-bg><Photo photo={trust.photo} sizes="100vw" widths={[800, 1280, 1920]} /></div>
+  <div class="tr__shade" aria-hidden="true"></div>
+  <div class="wrap tr__inner">
+    <div class="head">
+      <h2 id="tr-title" data-split>{trust.title}</h2>
+      <p data-reveal>{trust.lead}</p>
+    </div>
+    <ul class="tr__badges">
+      {trust.badges.map((b) => (
+        <li data-reveal>
+          <span class="tr__ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" data-ring /></svg><Icon name={b.icon} size={28} /></span>
+          <b>{b.title}</b>
+          <span>{b.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tr { position: relative; color: var(--ivory); overflow: hidden; isolation: isolate; padding-block: clamp(7rem, 14vw, 12rem); }
+  .tr__bg { position: absolute; inset: -12% 0; z-index: -2; }
+  .tr__bg :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tr__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(14, 36, 29, 0.92) 0%, rgba(14, 36, 29, 0.7) 50%, rgba(14, 36, 29, 0.35)); }
+  .tr__inner { display: grid; gap: clamp(3.5rem, 7vw, 6rem); }
+  .tr .head p { color: rgba(242, 238, 229, 0.82); }
+  .tr__badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .tr__badges li { display: grid; gap: 0.35rem; justify-items: start; }
+  .tr__ring { position: relative; width: 84px; height: 84px; display: grid; place-items: center; color: var(--gold-soft); margin-bottom: 1rem; border-radius: 50%; background: rgba(242, 238, 229, 0.06); backdrop-filter: blur(8px); }
+  .tr__ring svg { position: absolute; inset: 0; rotate: -90deg; }
+  .tr__ring circle { fill: none; stroke: var(--gold); stroke-width: 1.2; }
+  .tr__badges b { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; }
+  .tr__badges span:last-child { color: rgba(242, 238, 229, 0.75); font-size: 0.9375rem; }
+  @media (max-width: 900px) { .tr__badges { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; } .tr__shade { background: rgba(14, 36, 29, 0.78); } }
+</style>

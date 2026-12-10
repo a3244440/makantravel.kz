@@ -1,0 +1,25 @@
+---
+/** Заставка при первом заходе: эмблема проявляется золотом, затем занавес уходит вверх. Скрипт — в motion.ts. */
+import emblem from '../assets/brand/emblem.svg?raw';
+import word from '../assets/brand/word.svg?raw';
+const em = emblem.replace('<svg ', '<svg class="pre__emblem" aria-hidden="true" ');
+const wd = word.replace('<svg ', '<svg class="pre__word" aria-hidden="true" ');
+---
+<div class="pre" data-preloader aria-hidden="true">
+  <div class="pre__mark">
+    <div class="pre__emblem-wrap"><Fragment set:html={em} /><Fragment set:html={em.replace('pre__emblem', 'pre__emblem pre__emblem--fill')} /></div>
+    <Fragment set:html={wd} />
+  </div>
+  <div class="pre__count"><span data-pre-count>0</span></div>
+</div>
+
+<style>
+  .pre { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; background: var(--onyx); color: var(--ivory); }
+  :global(html.intro) .pre { display: grid; }
+  .pre__mark { display: grid; justify-items: center; gap: 1.5rem; }
+  .pre__emblem-wrap { position: relative; width: 96px; }
+  .pre :global(.pre__emblem) { width: 96px; height: auto; color: rgba(194, 163, 107, 0.18); }
+  .pre :global(.pre__emblem--fill) { position: absolute; inset: 0; color: var(--gold); clip-path: inset(100% 0 0 0); }
+  .pre :global(.pre__word) { width: 150px; height: auto; opacity: 0; }
+  .pre__count { position: absolute; right: var(--pad); bottom: var(--pad); font-family: var(--font-display); font-size: clamp(3rem, 8vw, 6rem); line-height: 1; color: rgba(242, 238, 229, 0.14); }
+</style>
