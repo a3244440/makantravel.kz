@@ -15,7 +15,7 @@ import { primary } from '../data/site';
 
   <div class="hero__arch" data-hero-arch>
     {hero.arch.map((p, i) => (
-      <Photo photo={p} eager={i === 0} class:list={['hero__arch-img', i === 0 && 'is-active']} sizes="(max-width: 760px) 72vw, 30vw" widths={[480, 720, 960, 1280]} />
+      <Photo photo={p} eager={i === 0} class:list={['hero__arch-img', i === 0 && 'is-active']} sizes="(max-width: 760px) 130vw, 50vw" widths={[640, 960, 1280, 1600]} />
     ))}
     <span class="hero__arch-frame" aria-hidden="true"></span>
   </div>
