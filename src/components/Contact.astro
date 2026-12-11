@@ -17,6 +17,7 @@ import { site, telHref, waHref, form, primary, hasPhone, hasWhatsapp } from '../
       <ul class="ct__direct" data-reveal>
         {hasWhatsapp && <li><a class="link" href={waHref()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>}
         {hasPhone && <li><a class="link" href={telHref}>{site.phone}</a></li>}
+        {site.instagram && <li><a class="link" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={18} /> Instagram</a></li>}
         <li><a class="link" href={`mailto:${site.email}`}>{site.email}</a></li>
       </ul>
     </div>

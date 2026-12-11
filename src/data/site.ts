@@ -13,13 +13,12 @@ export const site = {
   description:
     'MAKAN TRAVEL — туристическое агентство премиум-класса из Казахстана. Умра с сопровождением, отдых высокого класса, круизы и семейные путешествия. Ранее Smart Travel.',
 
-  // TODO: реальный номер телефона
-  phone: '+7 (700) 000-00-00',
-  // TODO: номер WhatsApp в международном формате без «+» и пробелов
-  whatsapp: '77000000000',
+  phone: '+7 (771) 666-66-69',
+  // WhatsApp в международном формате без «+» и пробелов
+  whatsapp: '77716666669',
   email: 'info@makantravel.kz',
-  // TODO: реальные ссылки соцсетей (пустая строка — иконка не выводится)
-  instagram: 'https://instagram.com/makantravel.kz',
+  // соцсети (пустая строка — ссылка не выводится)
+  instagram: 'https://www.instagram.com/alina.smarttravel.kz/',
   telegram: '',
   // TODO: адрес офиса (пустая строка — блок адреса не выводится)
   address: '',
@@ -28,7 +27,7 @@ export const site = {
 
 /** Пока в site.ts заглушки, телефон и WhatsApp на сайт не выводятся, а форма открывает письмо. */
 export const hasPhone = !site.phone.includes('000-00-00');
-export const hasWhatsapp = site.whatsapp !== '77000000000';
+export const hasWhatsapp = (site.whatsapp as string) !== '77000000000';
 
 export const telHref = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
 
