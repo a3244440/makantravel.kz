@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 
-import kaabaNight from '../assets/photos/kaabaNight.jpg';
+import kaabaIhram from '../assets/photos/kaabaIhram.jpg';
 import kaabaDay from '../assets/photos/kaabaDay.jpg';
 import haram from '../assets/photos/haram.jpg';
 import madinah from '../assets/photos/madinah.jpg';
@@ -21,7 +21,7 @@ import minaret from '../assets/photos/minaret.jpg';
  * с теми же именами и обновите `credits`.
  */
 export const photos = {
-  kaabaNight,
+  kaabaIhram,
   kaabaDay,
   haram,
   madinah,
@@ -40,7 +40,7 @@ export const photos = {
 export type PhotoKey = keyof typeof photos;
 
 export const alts: Record<PhotoKey, string> = {
-  kaabaNight: 'Паломники совершают таваф вокруг Каабы ночью, Мекка',
+  kaabaIhram: 'Паломники в ихраме у Каабы во время Хаджа, Мекка',
   kaabaDay: 'Кааба и паломники в Заповедной мечети, Мекка',
   haram: 'Заповедная мечеть аль-Харам, Мекка',
   madinah: 'Мечеть Пророка в Медине с высоты',
@@ -57,10 +57,10 @@ export const alts: Record<PhotoKey, string> = {
 };
 
 export const credits: Record<PhotoKey, { author: string; license: string; source: string }> = {
-  kaabaNight: {
-    author: 'Basheer Olakara',
-    license: 'CC BY 2.0',
-    source: 'https://commons.wikimedia.org/wiki/File:Masjid_al-Haram,_Tawaf_20092012_1130PM_(8008466944).jpg',
+  kaabaIhram: {
+    author: 'Saudi Press Agency (SPA)',
+    license: 'CC BY-SA 4.0',
+    source: "https://commons.wikimedia.org/wiki/File:Pilgrims_begin_this_year%27s_Hajj_rituals_with_a_circumambulation_of_the_Kaaba_(2025).jpg",
   },
   kaabaDay: {
     author: 'Adli Wahid',
