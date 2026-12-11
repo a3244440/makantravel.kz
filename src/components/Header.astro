@@ -46,7 +46,7 @@ const { base = '' } = Astro.props;
   .hdr__toggle[aria-expanded='true'] span:first-child { transform: translateY(3.5px) rotate(45deg); }
   .hdr__toggle[aria-expanded='true'] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
 
-  .menu { position: fixed; inset: 0; z-index: 49; background: var(--onyx); clip-path: circle(0% at calc(100% - 44px) 34px); transition: clip-path 0.8s var(--ease-in-out); padding-top: calc(var(--header-h) + 2rem); overflow: auto; }
+  .menu { position: fixed; inset: 0; z-index: 49; background: var(--onyx); color: var(--ivory); clip-path: circle(0% at calc(100% - 44px) 34px); transition: clip-path 0.8s var(--ease-in-out); padding-top: calc(var(--header-h) + 2rem); overflow: auto; }
   .menu[hidden] { display: block; visibility: hidden; }
   :global(.menu.is-open) { clip-path: circle(150% at calc(100% - 44px) 34px); visibility: visible; }
   .menu__nav { position: relative; display: grid; gap: 0.25rem; }
