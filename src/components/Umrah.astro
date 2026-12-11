@@ -15,6 +15,10 @@ const pathD = 'M4 80 C 60 80, 100 30, 154 30 S 250 80, 304 80 S 400 30, 454 30 S
         <h2 id="um-title" data-split>{umrah.title}</h2>
         <p data-reveal>{umrah.lead}</p>
       </div>
+      <div class="um__value" data-reveal>
+        <b>{umrah.value.title}</b>
+        <p>{umrah.value.text}</p>
+      </div>
       <a class="btn" href="#contact" data-magnetic data-reveal>{primary}<Icon name="arrow" /></a>
     </div>
 
@@ -60,6 +64,9 @@ const pathD = 'M4 80 C 60 80, 100 30, 154 30 S 250 80, 304 80 S 400 30, 454 30 S
   .um { background: linear-gradient(180deg, var(--ivory), var(--jade-soft)); overflow: hidden; }
   .um__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 6vw, 6rem); align-items: center; }
   .um__intro { display: grid; gap: 2.25rem; justify-items: start; }
+  .um__value { display: grid; gap: 0.4rem; max-width: 34rem; padding: 1.1rem 1.4rem; border-left: 2px solid var(--gold); background: rgba(194, 163, 107, 0.1); border-radius: 0 var(--r-md) var(--r-md) 0; }
+  .um__value b { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; color: var(--onyx); }
+  .um__value p { color: var(--muted); }
   .um__photos { position: relative; height: clamp(440px, 56vw, 640px); }
   .um__arch { position: absolute; right: 8%; top: 0; width: 66%; height: 100%; border-radius: 999px 999px var(--r-lg) var(--r-lg); overflow: hidden; }
   .um__arch::after { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(217, 196, 155, 0.8); border-radius: inherit; pointer-events: none; }
