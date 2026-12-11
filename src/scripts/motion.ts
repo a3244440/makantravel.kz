@@ -200,21 +200,6 @@ function initMotion() {
     onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: 'expo.out', overwrite: true }),
   });
 
-  /* ---------- бегущая строка: скорость от скролла ---------- */
-  const track = $('[data-marquee-track]');
-  if (track) {
-    const loop = gsap.to(track, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
-    let dir = 1;
-    ScrollTrigger.create({
-      onUpdate: (st) => {
-        const v = st.getVelocity();
-        if (Math.abs(v) > 10) dir = v > 0 ? 1 : -1;
-        gsap.to(loop, { timeScale: dir * (1 + Math.min(Math.abs(v) / 250, 5)), duration: 0.3, overwrite: true });
-        gsap.to(loop, { timeScale: dir, duration: 1.2, delay: 0.3, overwrite: false });
-      },
-    });
-  }
-
   /* ---------- шаги: пунктир рисуется, точки загораются ---------- */
   const steps = $('[data-steps]');
   if (steps) {
