@@ -8,6 +8,7 @@ import { SplitText } from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import Lenis from 'lenis';
+import { initSparkle } from './sparkle';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MotionPathPlugin);
 
@@ -261,6 +262,9 @@ function initMotion() {
   /* ---------- большое слово в подвале ---------- */
   const fw = $('[data-footer-word]');
   if (fw) gsap.from(fw, { yPercent: 35, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: fw, start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+  /* ---------- золотой шлейф за курсором ---------- */
+  if (fine) initSparkle();
 
   /* ---------- магнитные кнопки ---------- */
   if (fine) {

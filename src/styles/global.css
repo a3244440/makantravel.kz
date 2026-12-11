@@ -173,3 +173,6 @@ html.menu-open { overflow: hidden; }
 .page__list > * { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 0.5rem 2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .page__list h2 { font-family: var(--font-text); font-size: 1.0625rem; font-weight: 600; }
 @media (max-width: 760px) { .page__list > * { grid-template-columns: 1fr; } }
+
+/* золотой шлейф за курсором (scripts/sparkle.ts) */
+.sparkle { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 150; pointer-events: none; }
