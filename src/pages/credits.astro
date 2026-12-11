@@ -6,9 +6,9 @@ import { credits, alts, type PhotoKey } from '../data/photos';
   <section class="page" aria-labelledby="cr-h">
     <div class="wrap">
       <h1 id="cr-h">Фотографии и лицензии</h1>
-      <p class="lead">Фотографии взяты с Wikimedia Commons и используются по свободным лицензиям с указанием авторов.</p>
+      <p class="lead">Часть фотографий взята с Wikimedia Commons и используется по свободным лицензиям с указанием авторов. Остальные снимки предоставлены MAKAN TRAVEL.</p>
       <ul class="page__list">
-        {(Object.keys(credits) as PhotoKey[]).map((k) => (
+        {(Object.keys(credits) as PhotoKey[]).map((k) => credits[k] && (
           <li>
             <h2>{alts[k]}</h2>
             <p class="muted">{credits[k].author}, {credits[k].license}</p>

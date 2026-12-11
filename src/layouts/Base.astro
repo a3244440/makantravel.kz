@@ -20,7 +20,7 @@ const { title, description, home = false, ld } = Astro.props;
 const base = home ? '' : '/';
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const og = await getImage({ src: photos.maldivesAerial, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const og = await getImage({ src: photos.madinah, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, site.url).href;
 
 const jsonLd = {

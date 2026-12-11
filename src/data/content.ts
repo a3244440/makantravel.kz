@@ -11,7 +11,7 @@ export const hero = {
   bottom: 'со смыслом',
   lead: 'Умра с наставником, отдых высокого класса, круизы и семейные поездки из Казахстана. Куратор на связи 24/7, пока вы в пути.',
   // фото внутри арки сменяют друг друга
-  arch: ['kaabaIhram', 'maldivesVillas', 'cappadocia'] as PhotoKey[],
+  arch: ['kaabaArch', 'maldivesBoat', 'desertBalloons', 'kayaks', 'diving'] as PhotoKey[],
 };
 
 export const marquee = ['Мекка', 'Медина', 'Мальдивы', 'Дубай', 'Стамбул', 'Каппадокия', 'Церматт', 'Норвежские фьорды', 'Средиземноморье'];
@@ -40,7 +40,7 @@ export const directions: { key: string; name: string; label: string; text: strin
     name: 'Умра',
     label: 'Umrah',
     text: 'Виза, перелёт, отель рядом с Заповедной мечетью и наставник на каждом обряде.',
-    photo: 'kaabaDay',
+    photo: 'kaabaTower',
     href: '#umrah',
   },
   {
@@ -48,7 +48,7 @@ export const directions: { key: string; name: string; label: string; text: strin
     name: 'Отдых высокого класса',
     label: 'Luxury',
     text: 'Виллы над водой, отели с собственным пляжем и частные трансферы от трапа.',
-    photo: 'maldivesAerial',
+    photo: 'lagoonTurtle',
     href: '#contact',
   },
   {
@@ -64,7 +64,7 @@ export const directions: { key: string; name: string; label: string; text: strin
     name: 'Семейный отдых',
     label: 'Family',
     text: 'Курорты с детскими клубами, семейные номера и халяль-питание по запросу.',
-    photo: 'dubai',
+    photo: 'palmDubai',
     href: '#contact',
   },
 ];
@@ -96,8 +96,8 @@ export const selection = {
   kicker: 'Выбор MAKAN',
   title: 'Маршруты, с которых удобно начать',
   items: [
-    { photo: 'cappadocia' as PhotoKey, title: 'Каппадокия', place: 'Турция', text: 'Пещерный отель и полёт на воздушном шаре на рассвете.' },
-    { photo: 'haram' as PhotoKey, title: 'Умра «Премиум»', place: 'Мекка и Медина', text: 'Отель с видом на Каабу, зиярат и личный куратор по цене стандартного пакета.' },
+    { photo: 'cappadociaSunset' as PhotoKey, title: 'Каппадокия', place: 'Турция', text: 'Пещерный отель и полёт на воздушном шаре на рассвете.' },
+    { photo: 'hotelKaaba' as PhotoKey, title: 'Умра «Премиум»', place: 'Мекка и Медина', text: 'Отель с видом на Каабу, зиярат и личный куратор по цене стандартного пакета.' },
     { photo: 'istanbul' as PhotoKey, title: 'Стамбул', place: 'Турция', text: 'Старый город пешком, Босфор на закате, халяль-кухня рядом.' },
   ],
 };
@@ -140,5 +140,5 @@ export const faq = [
 export const contact = {
   title: 'Найдём ваше место в мире',
   lead: 'Напишите, куда и когда хотите поехать. Куратор уточнит детали и пришлёт варианты с полной ценой. Заявка ни к чему не обязывает.',
-  photo: 'minaret' as PhotoKey,
+  photo: 'kaabaDoor' as PhotoKey,
 };
