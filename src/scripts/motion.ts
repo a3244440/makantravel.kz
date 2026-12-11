@@ -334,7 +334,7 @@ function heroIn(tl: gsap.core.Timeline, at: number) {
   }
 
   // уход первого экрана при скролле: слова разъезжаются
-  if (innerWidth > 760) {
+  if (innerWidth > 1180) {
     const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('.hero__giant--top', { xPercent: -12, ease: 'none', scrollTrigger: st });
     gsap.to('.hero__giant--bottom', { xPercent: 10, ease: 'none', scrollTrigger: st });
