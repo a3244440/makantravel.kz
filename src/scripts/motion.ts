@@ -48,12 +48,14 @@ document.addEventListener('click', (e) => {
 
 /* ---------- шапка ---------- */
 const header = $('[data-header]');
+const pinned = matchMedia('(max-width: 1080px)');
 let lastY = 0;
 function onScroll(y: number) {
   if (!header) return;
   header.classList.toggle('is-scrolled', y > 40);
-  const menuOpen = header.querySelector('.menu.is-open');
-  header.classList.toggle('is-hidden', !menuOpen && y > 400 && y > lastY + 2);
+  const menuOpen = root.classList.contains('menu-open');
+  // на телефоне и планшете шапка всегда закреплена, на компьютере прячется при прокрутке вниз
+  header.classList.toggle('is-hidden', !menuOpen && !pinned.matches && y > 400 && y > lastY + 2);
   if (y < lastY - 2) header.classList.remove('is-hidden');
   lastY = y;
 }
@@ -227,12 +229,38 @@ function initMotion() {
   /* ---------- маршрут Умры: линия и точка-путешественник ---------- */
   const route = $('[data-route]');
   if (route) {
+    const track = $('[data-route-track]', route)!;
     const path = $<SVGPathElement>('[data-route-path]', route)!;
     const dot = $('[data-route-dot]', route)!;
-    const tl = gsap.timeline({ scrollTrigger: { trigger: route, start: 'top 75%', end: 'bottom 60%', scrub: 0.8 } });
-    tl.from(path, { drawSVG: '0%', ease: 'none', duration: 1 }, 0)
+    const pins = $$('[data-pin]', route);
+    const stops = $$('[data-stop]', route);
+    const vline = $('[data-vline]', route)!;
+    // длина вертикальной линии на телефоне: от первой отметки до последней
+    const measure = () => {
+      const first = $('.um__pin', stops[0]);
+      const last = $('.um__pin', stops[stops.length - 1]);
+      if (first && last) vline.style.setProperty('--vh', `${last.getBoundingClientRect().top - first.getBoundingClientRect().top}px`);
+    };
+    measure();
+    addEventListener('resize', measure);
+    const light = (p: number) => {
+      const n = stops.length - 1;
+      stops.forEach((el, i) => el.classList.toggle('is-on', p >= i / n - 0.02));
+      pins.forEach((el, i) => el.classList.toggle('is-on', p >= i / n - 0.02));
+    };
+    gsap.set(track, { '--p': 0 });
+    light(0);
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: route, start: 'top 72%', end: () => (innerWidth <= 760 ? 'bottom 45%' : 'bottom 65%'), scrub: 0.8, invalidateOnRefresh: true,
+        onRefresh: measure,
+      },
+      onUpdate: () => light(Number(gsap.getProperty(track, '--p'))),
+    });
+    tl.to(track, { '--p': 1, ease: 'none', duration: 1 }, 0)
+      .from(path, { drawSVG: '0%', ease: 'none', duration: 1 }, 0)
       .to(dot, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, ease: 'none', duration: 1 }, 0);
-    gsap.from($$('[data-stop]', route), { y: 24, autoAlpha: 0, stagger: 0.12, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: route, start: 'top 70%', once: true } });
+    gsap.from(stops, { y: 24, autoAlpha: 0, stagger: 0.12, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: route, start: 'top 75%', once: true } });
   }
 
   /* ---------- параллакс ---------- */

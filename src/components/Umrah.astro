@@ -3,6 +3,9 @@ import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { umrah } from '../data/content';
 import { primary } from '../data/site';
+// линия проходит через начало каждой из четырёх колонок с городами
+const pins = [[4, 80], [154, 30], [304, 80], [454, 30]];
+const pathD = 'M4 80 C 60 80, 100 30, 154 30 S 250 80, 304 80 S 400 30, 454 30 S 560 55, 596 55';
 ---
 <section class="um section" id="umrah" aria-labelledby="um-title">
   <div class="wrap um__grid">
@@ -25,15 +28,20 @@ import { primary } from '../data/site';
         <h3>Маршрут паломника</h3>
         <span class="um__badge">Группа или индивидуально</span>
       </div>
-      <svg class="um__path" viewBox="0 0 600 120" aria-hidden="true">
-        <path id="um-path" d="M10 92 C 120 92, 150 30, 210 34 S 330 96, 390 70 S 520 18, 590 28" fill="none" data-route-path />
-        <circle r="7" class="um__traveller" data-route-dot cx="10" cy="92" />
-      </svg>
-      <ol class="um__stops">
-        {umrah.route.map((r) => (
-          <li data-stop><b>{r.city}</b><span>{r.note}</span></li>
-        ))}
-      </ol>
+      <div class="um__track" data-route-track>
+        <svg class="um__path" viewBox="0 0 600 110" aria-hidden="true">
+          <path class="um__path-bg" d={pathD} fill="none" />
+          <path d={pathD} fill="none" data-route-path />
+          {pins.map(([x, y]) => <circle class="um__pin-svg" cx={x} cy={y} r="6" data-pin />)}
+          <circle r="7" class="um__traveller" data-route-dot cx="4" cy="80" />
+        </svg>
+        <span class="um__vline" aria-hidden="true" data-vline><span class="um__vfill"></span><span class="um__vdot"></span></span>
+        <ol class="um__stops">
+          {umrah.route.map((r) => (
+            <li data-stop><span class="um__pin" aria-hidden="true"></span><b>{r.city}</b><span>{r.note}</span></li>
+          ))}
+        </ol>
+      </div>
     </div>
 
     <ul class="um__inc">
@@ -62,13 +70,30 @@ import { primary } from '../data/site';
   .um__route::before { content: ''; position: absolute; inset: auto -10% -60% auto; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(183, 205, 191, 0.18), transparent 65%); }
   .um__route-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   .um__badge { font-size: var(--t-sm); padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(194, 163, 107, 0.18); color: var(--gold-soft); }
-  .um__path { width: 100%; height: auto; aspect-ratio: 5 / 1; overflow: visible; }
+  .um__track { position: relative; --p: 1; }
+  .um__path { width: 100%; height: auto; aspect-ratio: 600 / 110; overflow: visible; margin-bottom: 0.5rem; }
   .um__path path { stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; }
+  .um__path .um__path-bg { stroke: rgba(242, 238, 229, 0.14); stroke-dasharray: 4 7; }
+  .um__pin-svg { fill: var(--forest); stroke: rgba(194, 163, 107, 0.5); stroke-width: 2; transition: fill 0.4s, stroke 0.4s; }
+  .um__pin-svg.is-on { fill: var(--gold); stroke: var(--gold); }
   .um__traveller { fill: var(--ivory); stroke: var(--gold); stroke-width: 3; }
   .um__stops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  .um__stops li { display: grid; gap: 0.2rem; padding-top: 1rem; border-top: 1px solid var(--line-dark); }
+  .um__stops li { position: relative; display: grid; gap: 0.2rem; align-content: start; padding-top: 1rem; border-top: 1px solid var(--line-dark); }
   .um__stops b { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
   .um__stops span { font-size: var(--t-sm); color: rgba(242, 238, 229, 0.7); }
+  .um__pin, .um__vline { display: none; }
+
+  /* телефон: маршрут сверху вниз — линия, точка и города в один столбец */
+  @media (max-width: 760px) {
+    .um__path { display: none; }
+    .um__stops { grid-template-columns: 1fr; gap: 1.75rem; padding-left: 2.5rem; }
+    .um__stops li { border-top: 0; padding-top: 0; }
+    .um__pin { display: block; position: absolute; left: -2.5rem; top: 0.35rem; width: 16px; height: 16px; border-radius: 50%; background: var(--forest); box-shadow: inset 0 0 0 2px rgba(194, 163, 107, 0.5); transition: background-color 0.4s, box-shadow 0.4s; z-index: 1; }
+    .um__stops li.is-on .um__pin { background: var(--gold); box-shadow: inset 0 0 0 2px var(--gold), 0 0 0 5px rgba(194, 163, 107, 0.18); }
+    .um__vline { display: block; position: absolute; left: 7px; top: 0.85rem; width: 2px; height: var(--vh, 0px); background: repeating-linear-gradient(180deg, rgba(242, 238, 229, 0.18) 0 4px, transparent 4px 10px); }
+    .um__vfill { position: absolute; inset: 0; background: var(--gold); transform-origin: top; transform: scaleY(var(--p)); border-radius: 2px; }
+    .um__vdot { position: absolute; left: 50%; top: calc(var(--p) * 100%); width: 14px; height: 14px; translate: -50% -50%; border-radius: 50%; background: var(--ivory); box-shadow: 0 0 0 3px var(--gold), 0 0 14px rgba(233, 214, 168, 0.6); z-index: 2; }
+  }
 
   .um__inc { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .um__inc li { background: var(--paper); border-radius: var(--r-lg); padding: 2rem; display: grid; gap: 0.75rem; align-content: start; transition: transform 0.5s var(--ease), box-shadow 0.5s; }
@@ -79,7 +104,6 @@ import { primary } from '../data/site';
   @media (max-width: 900px) {
     .um__grid { grid-template-columns: 1fr; }
     .um__photos { height: 120vw; max-height: 620px; }
-    .um__stops { grid-template-columns: 1fr 1fr; row-gap: 1.25rem; }
     .um__inc { grid-template-columns: 1fr; }
   }
 </style>
