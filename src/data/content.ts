@@ -11,7 +11,7 @@ export const hero = {
   bottom: 'со смыслом',
   lead: 'Умра с наставником, отдых высокого класса, круизы и семейные поездки из Казахстана. Куратор на связи 24/7, пока вы в пути.',
   // фото внутри арки сменяют друг друга
-  arch: ['kaabaNight', 'maldivesVillas', 'alps'] as PhotoKey[],
+  arch: ['kaabaNight', 'maldivesVillas', 'cappadocia'] as PhotoKey[],
 };
 
 export const marquee = ['Мекка', 'Медина', 'Мальдивы', 'Дубай', 'Стамбул', 'Каппадокия', 'Церматт', 'Норвежские фьорды', 'Средиземноморье'];

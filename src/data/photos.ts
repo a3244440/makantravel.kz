@@ -9,7 +9,6 @@ import maldivesVillas from '../assets/photos/maldivesVillas.jpg';
 import cruise from '../assets/photos/cruise.jpg';
 import dubai from '../assets/photos/dubai.jpg';
 import cappadocia from '../assets/photos/cappadocia.jpg';
-import alps from '../assets/photos/alps.jpg';
 import istanbul from '../assets/photos/istanbul.jpg';
 import nabawiPiazza from '../assets/photos/nabawiPiazza.jpg';
 import flight from '../assets/photos/flight.jpg';
@@ -31,7 +30,6 @@ export const photos = {
   cruise,
   dubai,
   cappadocia,
-  alps,
   istanbul,
   nabawiPiazza,
   flight,
@@ -51,7 +49,6 @@ export const alts: Record<PhotoKey, string> = {
   cruise: 'Круизный лайнер у причала в окружении гор',
   dubai: 'Небоскрёбы Дубая и Бурдж-Халифа на закате',
   cappadocia: 'Воздушные шары над долинами Каппадокии на рассвете',
-  alps: 'Маттерхорн на закате, Швейцарские Альпы',
   istanbul: 'Закат над мечетями Стамбула',
   nabawiPiazza: 'Раскрытые зонты во дворе Мечети Пророка, Медина',
   flight: 'Крыло самолёта над облаками на рассвете',
@@ -104,11 +101,6 @@ export const credits: Record<PhotoKey, { author: string; license: string; source
     author: 'MusikAnimal',
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Hot_air_balloons_over_valleys_near_G%C3%B6reme,_Cappadocia_at_dawn_2.JPG',
-  },
-  alps: {
-    author: 'Sam Ferrara',
-    license: 'CC0',
-    source: 'https://commons.wikimedia.org/wiki/File:Matterhorn_sunset_2016_(Unsplash).jpg',
   },
   istanbul: {
     author: 'Hamdigumus',
